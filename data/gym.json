@@ -1,22 +1,37 @@
 {
   "gym": {
-    "name": { "ar": "آيرون أليكس جيم", "en": "Iron Alex Gym" },
-    "tagline": { "ar": "حديد وكارديو وحصص في سموحة والمندرة.", "en": "Weights, cardio and classes in Smouha and Mandara." },
+    "name": {
+      "ar": "آيرون أليكس جيم",
+      "en": "Iron Alex Gym"
+    },
+    "tagline": {
+      "ar": "حديد وكارديو وحصص في سموحة والمندرة.",
+      "en": "Weights, cardio and classes in Smouha and Mandara."
+    },
     "about": {
       "ar": "فتحنا في إسكندرية سنة ٢٠١٤. عندنا فرعين، وتقدر تتمرن لوحدك أو تحجز حصة مع كابتن. لو أول مرة، عدّي علينا وهنوريك المكان.",
       "en": "We opened in Alexandria in 2014. We have two branches. Train on your own or book a class with a coach. If it’s your first time, drop by and we’ll show you around."
     },
     "founded": 2014,
-    "phones": ["+20 3 555 0142", "+20 100 555 0188"],
+    "phones": [
+      "+20 3 555 0142",
+      "+20 100 555 0188"
+    ],
     "whatsapp": "+2035550142",
     "email": "info@ironalex-demo.com",
     "socialLinks": [
       {
-        "label": { "ar": "فيسبوك", "en": "Facebook" },
+        "label": {
+          "ar": "فيسبوك",
+          "en": "Facebook"
+        },
         "url": "https://www.facebook.com/search/top?q=Iron%20Alex%20Gym%20Demo"
       },
       {
-        "label": { "ar": "إنستجرام", "en": "Instagram" },
+        "label": {
+          "ar": "إنستجرام",
+          "en": "Instagram"
+        },
         "url": "https://www.instagram.com/explore/search/keyword/?q=Iron%20Alex%20Gym%20Demo"
       }
     ]
@@ -24,18 +39,39 @@
   "branches": [
     {
       "id": "smouha",
-      "name": { "ar": "سموحة", "en": "Smouha" },
-      "address": { "ar": "12 شارع فوزي معاذ، سموحة", "en": "12 Fawzy Moaz St, Smouha" },
-      "hours": { "ar": "يوميًا من ٦ الصبح لحد ١٢:٣٠ بعد نص الليل", "en": "Daily from 6:00 AM to 12:30 AM" },
+      "name": {
+        "ar": "سموحة",
+        "en": "Smouha"
+      },
+      "address": {
+        "ar": "12 شارع فوزي معاذ، سموحة",
+        "en": "12 Fawzy Moaz St, Smouha"
+      },
+      "hours": {
+        "ar": "يوميًا من ٦ الصبح لحد ١٢:٣٠ بعد نص الليل",
+        "en": "Daily from 6:00 AM to 12:30 AM"
+      },
       "phone": "+20 3 555 0142",
       "whatsapp": "+2035550142",
       "features": [
-        { "ar": "صالة تمرين مختلطة", "en": "Mixed training floor" },
-        { "ar": "ساونا وبخار", "en": "Sauna and steam room" },
-        { "ar": "كافيه صغير", "en": "Small café bar" }
+        {
+          "ar": "صالة تمرين مختلطة",
+          "en": "Mixed training floor"
+        },
+        {
+          "ar": "ساونا وبخار",
+          "en": "Sauna and steam room"
+        },
+        {
+          "ar": "كافيه صغير",
+          "en": "Small café bar"
+        }
       ],
       "notes": [
-        { "ar": "الجمعة من ٧ الصبح لـ٣ العصر للسيدات بس.", "en": "Fridays from 7:00 AM to 3:00 PM are ladies only." },
+        {
+          "ar": "الجمعة من ٧ الصبح لـ٣ العصر للسيدات بس.",
+          "en": "Fridays from 7:00 AM to 3:00 PM are ladies only."
+        },
         {
           "ar": "الساونا والبخار للسيدات من الأحد للأربع، وللرجال من الخميس للاتنين. التلات إجازة. الأحد والاتنين كلم الفرع عشان تعرف الميعاد.",
           "en": "Sauna and steam are for ladies Sunday to Wednesday and for men Thursday to Monday. Closed on Tuesdays. Call the branch for the time slots on Sunday and Monday."
@@ -45,17 +81,40 @@
     },
     {
       "id": "mandara",
-      "name": { "ar": "المندرة", "en": "Mandara" },
-      "address": { "ar": "417 شارع جمال عبد الناصر، المندرة بحري", "en": "417 Gamal Abd El Nasser St, Mandara" },
-      "hours": { "ar": "يوميًا من ٧ الصبح لحد ١٢ بالليل", "en": "Daily from 7:00 AM to midnight" },
+      "name": {
+        "ar": "المندرة",
+        "en": "Mandara"
+      },
+      "address": {
+        "ar": "417 شارع جمال عبد الناصر، المندرة بحري",
+        "en": "417 Gamal Abd El Nasser St, Mandara"
+      },
+      "hours": {
+        "ar": "يوميًا من ٧ الصبح لحد ١٢ بالليل",
+        "en": "Daily from 7:00 AM to midnight"
+      },
       "phone": "+20 100 555 0188",
       "whatsapp": "+201005550188",
       "features": [
-        { "ar": "حديد", "en": "Weights" },
-        { "ar": "كارديو", "en": "Cardio" },
-        { "ar": "حصص", "en": "Classes" }
+        {
+          "ar": "حديد",
+          "en": "Weights"
+        },
+        {
+          "ar": "كارديو",
+          "en": "Cardio"
+        },
+        {
+          "ar": "حصص",
+          "en": "Classes"
+        }
       ],
-      "notes": [{ "ar": "مفيش ساونا أو بخار في الفرع ده.", "en": "There’s no sauna or steam room at this branch." }],
+      "notes": [
+        {
+          "ar": "مفيش ساونا أو بخار في الفرع ده.",
+          "en": "There’s no sauna or steam room at this branch."
+        }
+      ],
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=417%20Gamal%20Abd%20El%20Nasser%20St%2C%20Mandara%2C%20Alexandria%2C%20Egypt"
     }
   ],
@@ -66,242 +125,605 @@
       "en": "Payments are final, no refunds after subscribing"
     },
     "items": [
-      { "id": "day", "name": { "ar": "دخول يوم واحد", "en": "Single day" }, "prices": { "smouha": 150, "mandara": 120 } },
-      { "id": "monthly-iron", "name": { "ar": "شهر حديد وكارديو", "en": "Monthly weights + cardio" }, "prices": { "smouha": 700, "mandara": 550 } },
-      { "id": "monthly-classes", "name": { "ar": "شهر شامل الحصص", "en": "Monthly with classes" }, "prices": { "smouha": 1000, "mandara": 800 } },
-      { "id": "quarter", "name": { "ar": "٣ شهور", "en": "3 months" }, "prices": { "smouha": 1900, "mandara": 1500 } },
-      { "id": "half-year", "name": { "ar": "٦ شهور", "en": "6 months" }, "prices": { "smouha": 3400, "mandara": 2700 } },
-      { "id": "annual", "name": { "ar": "١٢ شهر", "en": "12 months" }, "prices": { "smouha": 5800, "mandara": 4600 } },
+      {
+        "id": "day",
+        "name": {
+          "ar": "دخول يوم واحد",
+          "en": "Single day"
+        },
+        "prices": {
+          "smouha": 150,
+          "mandara": 120
+        }
+      },
+      {
+        "id": "monthly-iron",
+        "name": {
+          "ar": "شهر حديد وكارديو",
+          "en": "Monthly weights + cardio"
+        },
+        "prices": {
+          "smouha": 700,
+          "mandara": 550
+        }
+      },
+      {
+        "id": "monthly-classes",
+        "name": {
+          "ar": "شهر شامل الحصص",
+          "en": "Monthly with classes"
+        },
+        "prices": {
+          "smouha": 1000,
+          "mandara": 800
+        }
+      },
+      {
+        "id": "quarter",
+        "name": {
+          "ar": "٣ شهور",
+          "en": "3 months"
+        },
+        "prices": {
+          "smouha": 1900,
+          "mandara": 1500
+        }
+      },
+      {
+        "id": "half-year",
+        "name": {
+          "ar": "٦ شهور",
+          "en": "6 months"
+        },
+        "prices": {
+          "smouha": 3400,
+          "mandara": 2700
+        }
+      },
+      {
+        "id": "annual",
+        "name": {
+          "ar": "١٢ شهر",
+          "en": "12 months"
+        },
+        "prices": {
+          "smouha": 5800,
+          "mandara": 4600
+        }
+      },
       {
         "id": "student",
-        "name": { "ar": "اشتراك طلبة شهري", "en": "Student monthly" },
-        "prices": { "smouha": 500, "mandara": 400 },
-        "note": { "ar": "بكارنيه طالب ساري", "en": "With a valid student ID" }
+        "name": {
+          "ar": "اشتراك طلبة شهري",
+          "en": "Student monthly"
+        },
+        "prices": {
+          "smouha": 500,
+          "mandara": 400
+        },
+        "note": {
+          "ar": "بكارنيه طالب ساري",
+          "en": "With a valid student ID"
+        }
       },
-      { "id": "couple", "name": { "ar": "اشتراك اتنين لمدة سنة", "en": "Couple, 12 months" }, "prices": { "smouha": 10500, "mandara": 8500 } }
+      {
+        "id": "couple",
+        "name": {
+          "ar": "اشتراك اتنين لمدة سنة",
+          "en": "Couple, 12 months"
+        },
+        "prices": {
+          "smouha": 10500,
+          "mandara": 8500
+        }
+      }
     ],
     "addOns": [
-      { "id": "pt-8", "name": { "ar": "تمرين شخصي، ٨ حصص", "en": "Personal training, 8 sessions" }, "price": 1600 },
+      {
+        "id": "pt-8",
+        "name": {
+          "ar": "تمرين شخصي، ٨ حصص",
+          "en": "Personal training, 8 sessions"
+        },
+        "price": 1600
+      },
       {
         "id": "pt-12",
-        "name": { "ar": "تمرين شخصي، ١٢ حصة", "en": "Personal training, 12 sessions" },
+        "name": {
+          "ar": "تمرين شخصي، ١٢ حصة",
+          "en": "Personal training, 12 sessions"
+        },
         "price": 2200,
         "branchId": "smouha"
       },
       {
         "id": "nutrition",
-        "name": { "ar": "نظام تغذية", "en": "Nutrition plan" },
+        "name": {
+          "ar": "نظام تغذية",
+          "en": "Nutrition plan"
+        },
         "price": 400,
-        "period": { "ar": "في الشهر", "en": "per month" }
+        "period": {
+          "ar": "في الشهر",
+          "en": "per month"
+        }
       }
     ]
   },
   "classes": [
     {
       "id": "zumba",
-      "name": { "ar": "زومبا", "en": "Zumba" },
+      "name": {
+        "ar": "زومبا",
+        "en": "Zumba"
+      },
       "branchId": "smouha",
       "trainerId": "mariam",
       "duration": 60,
-      "level": { "ar": "كل المستويات", "en": "All levels" },
-      "description": { "ar": "رقص على أغاني سريعة. تقدري تبدأي من غير خبرة.", "en": "Dance to fast music. No experience needed." },
+      "level": {
+        "ar": "كل المستويات",
+        "en": "All levels"
+      },
+      "description": {
+        "ar": "رقص على أغاني سريعة. تقدري تبدأي من غير خبرة.",
+        "en": "Dance to fast music. No experience needed."
+      },
       "sessions": [
-        { "day": "saturday", "start": "19:00" },
-        { "day": "monday", "start": "18:00" },
-        { "day": "thursday", "start": "20:00" }
+        {
+          "day": "saturday",
+          "start": "19:00"
+        },
+        {
+          "day": "monday",
+          "start": "18:00"
+        },
+        {
+          "day": "thursday",
+          "start": "20:00"
+        }
       ]
     },
     {
       "id": "kickboxing",
-      "name": { "ar": "كيك بوكسينج", "en": "Kickboxing" },
+      "name": {
+        "ar": "كيك بوكسينج",
+        "en": "Kickboxing"
+      },
       "branchId": "smouha",
       "trainerId": "hamdi",
       "duration": 60,
-      "level": { "ar": "مبتدئ ومتوسط", "en": "Beginner and intermediate" },
-      "description": { "ar": "بنتمرن على الوقفة واللكم والركل على البادز.", "en": "Work on stance, punches and kicks with pads." },
+      "level": {
+        "ar": "مبتدئ ومتوسط",
+        "en": "Beginner and intermediate"
+      },
+      "description": {
+        "ar": "بنتمرن على الوقفة واللكم والركل على البادز.",
+        "en": "Work on stance, punches and kicks with pads."
+      },
       "sessions": [
-        { "day": "sunday", "start": "19:30" },
-        { "day": "tuesday", "start": "19:30" },
-        { "day": "thursday", "start": "18:00" }
+        {
+          "day": "sunday",
+          "start": "19:30"
+        },
+        {
+          "day": "tuesday",
+          "start": "19:30"
+        },
+        {
+          "day": "thursday",
+          "start": "18:00"
+        }
       ]
     },
     {
       "id": "boxing",
-      "name": { "ar": "أساسيات الملاكمة", "en": "Boxing basics" },
+      "name": {
+        "ar": "أساسيات الملاكمة",
+        "en": "Boxing basics"
+      },
       "branchId": "mandara",
       "trainerId": "karim",
       "duration": 60,
-      "level": { "ar": "مبتدئ", "en": "Beginner" },
+      "level": {
+        "ar": "مبتدئ",
+        "en": "Beginner"
+      },
       "sessions": [
-        { "day": "saturday", "start": "19:30" },
-        { "day": "monday", "start": "20:00" },
-        { "day": "wednesday", "start": "20:00" }
+        {
+          "day": "saturday",
+          "start": "19:30"
+        },
+        {
+          "day": "monday",
+          "start": "20:00"
+        },
+        {
+          "day": "wednesday",
+          "start": "20:00"
+        }
       ]
     },
     {
       "id": "functional",
-      "name": { "ar": "تمارين وظيفية", "en": "Functional fitness" },
+      "name": {
+        "ar": "تمارين وظيفية",
+        "en": "Functional fitness"
+      },
       "branchId": "smouha",
       "trainerId": "mostafa",
       "duration": 60,
-      "level": { "ar": "كل المستويات", "en": "All levels" },
-      "description": { "ar": "دواير تمرين فيها أوزان خفيفة وحركة بوزن الجسم.", "en": "A circuit with light weights and bodyweight work." },
+      "level": {
+        "ar": "كل المستويات",
+        "en": "All levels"
+      },
+      "description": {
+        "ar": "دواير تمرين فيها أوزان خفيفة وحركة بوزن الجسم.",
+        "en": "A circuit with light weights and bodyweight work."
+      },
       "sessions": [
-        { "day": "saturday", "start": "18:00" },
-        { "day": "monday", "start": "19:30" },
-        { "day": "wednesday", "start": "19:00" }
+        {
+          "day": "saturday",
+          "start": "18:00"
+        },
+        {
+          "day": "monday",
+          "start": "19:30"
+        },
+        {
+          "day": "wednesday",
+          "start": "19:00"
+        }
       ]
     },
     {
       "id": "yoga",
-      "name": { "ar": "يوجا للسيدات", "en": "Yoga (ladies)" },
+      "name": {
+        "ar": "يوجا للسيدات",
+        "en": "Yoga (ladies)"
+      },
       "branchId": "mandara",
       "trainerId": "mariam",
       "duration": 60,
-      "level": { "ar": "مبتدئ", "en": "Beginner" },
-      "description": { "ar": "حركات هادية وتمارين تنفّس. هاتي مات لو عندك.", "en": "Easy poses and breathing. Bring a mat if you have one." },
+      "level": {
+        "ar": "مبتدئ",
+        "en": "Beginner"
+      },
+      "description": {
+        "ar": "حركات هادية وتمارين تنفّس. هاتي مات لو عندك.",
+        "en": "Easy poses and breathing. Bring a mat if you have one."
+      },
       "sessions": [
-        { "day": "sunday", "start": "09:15" },
-        { "day": "tuesday", "start": "18:00" },
-        { "day": "friday", "start": "10:00" }
+        {
+          "day": "sunday",
+          "start": "09:15"
+        },
+        {
+          "day": "tuesday",
+          "start": "18:00"
+        },
+        {
+          "day": "friday",
+          "start": "10:00"
+        }
       ]
     },
     {
       "id": "kids-fitness",
-      "name": { "ar": "لياقة للأطفال", "en": "Kids fitness" },
+      "name": {
+        "ar": "لياقة للأطفال",
+        "en": "Kids fitness"
+      },
       "branchId": "mandara",
       "trainerId": "hamdi",
       "duration": 45,
-      "level": { "ar": "أطفال من ٧ لـ١٢ سنة", "en": "Children aged 7–12" },
-      "description": { "ar": "ألعاب حركة وتوازن وحركات بسيطة من غير أوزان.", "en": "Movement and balance games, with no weights." },
+      "level": {
+        "ar": "أطفال من ٧ لـ١٢ سنة",
+        "en": "Children aged 7–12"
+      },
+      "description": {
+        "ar": "ألعاب حركة وتوازن وحركات بسيطة من غير أوزان.",
+        "en": "Movement and balance games, with no weights."
+      },
       "sessions": [
-        { "day": "saturday", "start": "10:00" },
-        { "day": "wednesday", "start": "17:00" }
+        {
+          "day": "saturday",
+          "start": "10:00"
+        },
+        {
+          "day": "wednesday",
+          "start": "17:00"
+        }
       ]
     },
     {
       "id": "spinning",
-      "name": { "ar": "سبيننج", "en": "Spinning" },
+      "name": {
+        "ar": "سبيننج",
+        "en": "Spinning"
+      },
       "branchId": "mandara",
       "trainerId": "mostafa",
       "duration": 60,
-      "level": { "ar": "متوسط", "en": "Intermediate" },
-      "description": { "ar": "تمرين على العجلة الثابتة، وفيه فترات سريعة وراحة.", "en": "A stationary bike class with fast intervals and recovery." },
+      "level": {
+        "ar": "متوسط",
+        "en": "Intermediate"
+      },
+      "description": {
+        "ar": "تمرين على العجلة الثابتة، وفيه فترات سريعة وراحة.",
+        "en": "A stationary bike class with fast intervals and recovery."
+      },
       "sessions": [
-        { "day": "sunday", "start": "18:30" },
-        { "day": "tuesday", "start": "20:30" },
-        { "day": "thursday", "start": "19:45" }
+        {
+          "day": "sunday",
+          "start": "18:30"
+        },
+        {
+          "day": "tuesday",
+          "start": "20:30"
+        },
+        {
+          "day": "thursday",
+          "start": "19:45"
+        }
       ]
     },
     {
       "id": "mobility",
-      "name": { "ar": "مرونة وإطالات", "en": "Mobility and stretching" },
+      "name": {
+        "ar": "مرونة وإطالات",
+        "en": "Mobility and stretching"
+      },
       "branchId": "smouha",
       "trainerId": "ahmed",
       "duration": 45,
-      "level": { "ar": "كل المستويات", "en": "All levels" },
+      "level": {
+        "ar": "كل المستويات",
+        "en": "All levels"
+      },
       "sessions": [
-        { "day": "sunday", "start": "07:30" },
-        { "day": "wednesday", "start": "08:00" },
-        { "day": "friday", "start": "17:15" }
+        {
+          "day": "sunday",
+          "start": "07:30"
+        },
+        {
+          "day": "wednesday",
+          "start": "08:00"
+        },
+        {
+          "day": "friday",
+          "start": "17:15"
+        }
       ]
     }
   ],
   "trainers": [
     {
       "id": "ahmed",
-      "name": { "ar": "كابتن أحمد صبري", "en": "Coach Ahmed Sabry" },
-      "specialty": { "ar": "المدرب الرئيسي، قوة وحديد", "en": "Head coach, strength training" },
+      "name": {
+        "ar": "كابتن أحمد صبري",
+        "en": "Coach Ahmed Sabry"
+      },
+      "specialty": {
+        "ar": "المدرب الرئيسي، قوة وحديد",
+        "en": "Head coach, strength training"
+      },
       "years": 9,
-      "branchIds": ["smouha"],
-      "certifications": [{ "ar": "شهادة مدرب شخصي ACE", "en": "ACE personal trainer" }],
+      "branchIds": [
+        "smouha"
+      ],
+      "certifications": [
+        {
+          "ar": "شهادة مدرب شخصي ACE",
+          "en": "ACE personal trainer"
+        }
+      ],
       "bio": {
         "ar": "أحمد مسؤول عن صالة الحديد في سموحة. بيحب يبدأ مع الناس بأوزان بسيطة لحد ما الحركة تظبط.",
         "en": "Ahmed runs the Smouha weights floor. He starts people on light weights until the movement feels right."
       },
-      "initials": { "ar": "أ ص", "en": "AS" }
+      "initials": {
+        "ar": "أ ص",
+        "en": "AS"
+      }
     },
     {
       "id": "hamdi",
-      "name": { "ar": "كابتن حمدي فتحي", "en": "Coach Hamdi Fathy" },
-      "specialty": { "ar": "كيك بوكسينج ولياقة أطفال", "en": "Kickboxing and kids’ fitness" },
+      "name": {
+        "ar": "كابتن حمدي فتحي",
+        "en": "Coach Hamdi Fathy"
+      },
+      "specialty": {
+        "ar": "كيك بوكسينج ولياقة أطفال",
+        "en": "Kickboxing and kids’ fitness"
+      },
       "years": 6,
-      "branchIds": ["smouha", "mandara"],
-      "certifications": [{ "ar": "رخصة تدريب من الاتحاد المصري", "en": "Egyptian Federation coach license" }],
+      "branchIds": [
+        "smouha",
+        "mandara"
+      ],
+      "certifications": [
+        {
+          "ar": "رخصة تدريب من الاتحاد المصري",
+          "en": "Egyptian Federation coach license"
+        }
+      ],
       "bio": {
         "ar": "حمدي بيدرّب الكيك بوكسينج في سموحة وحصة الأطفال في المندرة. بيشرح الحركات واحدة واحدة.",
         "en": "Hamdi teaches kickboxing in Smouha and the kids’ class in Mandara. He breaks down the moves one at a time."
       },
-      "initials": { "ar": "ح ف", "en": "HF" }
+      "initials": {
+        "ar": "ح ف",
+        "en": "HF"
+      }
     },
     {
       "id": "mariam",
-      "name": { "ar": "كابتن مريم عادل", "en": "Coach Mariam Adel" },
-      "specialty": { "ar": "زومبا ويوجا للسيدات", "en": "Zumba and ladies’ yoga" },
+      "name": {
+        "ar": "كابتن مريم عادل",
+        "en": "Coach Mariam Adel"
+      },
+      "specialty": {
+        "ar": "زومبا ويوجا للسيدات",
+        "en": "Zumba and ladies’ yoga"
+      },
       "years": 5,
-      "branchIds": ["smouha", "mandara"],
-      "certifications": [{ "ar": "شهادة تدريب لياقة جماعية", "en": "Group fitness instructor certificate" }],
-      "bio": { "ar": "مريم معاها الزومبا واليوجا. لو أول حصة ليكي قولي لها قبل ما تبدأ.", "en": "Mariam teaches Zumba and yoga. Tell her before class if it’s your first one." },
-      "initials": { "ar": "م ع", "en": "MA" }
+      "branchIds": [
+        "smouha",
+        "mandara"
+      ],
+      "certifications": [
+        {
+          "ar": "شهادة تدريب لياقة جماعية",
+          "en": "Group fitness instructor certificate"
+        }
+      ],
+      "bio": {
+        "ar": "مريم معاها الزومبا واليوجا. لو أول حصة ليكي قولي لها قبل ما تبدأ.",
+        "en": "Mariam teaches Zumba and yoga. Tell her before class if it’s your first one."
+      },
+      "initials": {
+        "ar": "م ع",
+        "en": "MA"
+      }
     },
     {
       "id": "mostafa",
-      "name": { "ar": "كابتن مصطفى رجب", "en": "Coach Mostafa Ragab" },
-      "specialty": { "ar": "تمارين وظيفية وسبيننج", "en": "Functional fitness and spinning" },
+      "name": {
+        "ar": "كابتن مصطفى رجب",
+        "en": "Coach Mostafa Ragab"
+      },
+      "specialty": {
+        "ar": "تمارين وظيفية وسبيننج",
+        "en": "Functional fitness and spinning"
+      },
       "years": 7,
-      "branchIds": ["smouha", "mandara"],
-      "certifications": [{ "ar": "شهادة لياقة جماعية ACE", "en": "ACE group fitness instructor" }],
+      "branchIds": [
+        "smouha",
+        "mandara"
+      ],
+      "certifications": [
+        {
+          "ar": "شهادة لياقة جماعية ACE",
+          "en": "ACE group fitness instructor"
+        }
+      ],
       "bio": {
         "ar": "مصطفى بيمسك حصص الدواير في سموحة والعجل في المندرة. ممكن يعدّل التمرين لو لسه بتبدأ.",
         "en": "Mostafa runs the circuits in Smouha and the bikes in Mandara. He can adjust the workout if you’re just starting."
       },
-      "initials": { "ar": "م ر", "en": "MR" }
+      "initials": {
+        "ar": "م ر",
+        "en": "MR"
+      }
     },
     {
       "id": "nour",
-      "name": { "ar": "كابتن نور حسن", "en": "Coach Nour Hassan" },
-      "specialty": { "ar": "متابعة تغذية", "en": "Nutrition coaching" },
+      "name": {
+        "ar": "كابتن نور حسن",
+        "en": "Coach Nour Hassan"
+      },
+      "specialty": {
+        "ar": "متابعة تغذية",
+        "en": "Nutrition coaching"
+      },
       "years": 4,
-      "branchIds": ["smouha", "mandara"],
-      "certifications": [{ "ar": "شهادة تغذية رياضية", "en": "Sports nutrition certificate" }],
-      "bio": { "ar": "نور بتظبط معاك أكل البيت على حسب يومك. المتابعة بميعاد.", "en": "Nour works with the food you already eat at home. Sessions are by appointment." },
-      "initials": { "ar": "ن ح", "en": "NH" }
+      "branchIds": [
+        "smouha",
+        "mandara"
+      ],
+      "certifications": [
+        {
+          "ar": "شهادة تغذية رياضية",
+          "en": "Sports nutrition certificate"
+        }
+      ],
+      "bio": {
+        "ar": "نور بتظبط معاك أكل البيت على حسب يومك. المتابعة بميعاد.",
+        "en": "Nour works with the food you already eat at home. Sessions are by appointment."
+      },
+      "initials": {
+        "ar": "ن ح",
+        "en": "NH"
+      }
     },
     {
       "id": "karim",
-      "name": { "ar": "كابتن كريم طارق", "en": "Coach Karim Tarek" },
-      "specialty": { "ar": "ملاكمة", "en": "Boxing" },
+      "name": {
+        "ar": "كابتن كريم طارق",
+        "en": "Coach Karim Tarek"
+      },
+      "specialty": {
+        "ar": "ملاكمة",
+        "en": "Boxing"
+      },
       "years": 8,
-      "branchIds": ["mandara"],
-      "certifications": [{ "ar": "رخصة مدرب من الاتحاد المصري للملاكمة", "en": "Egyptian Boxing Federation coach license" }],
-      "bio": { "ar": "كريم بيدرّب الأساسيات في المندرة. أول كام حصة بيركّز على الوقفة وحركة الرجلين.", "en": "Karim teaches the basics in Mandara. The first few classes concentrate on stance and footwork." },
-      "initials": { "ar": "ك ط", "en": "KT" }
+      "branchIds": [
+        "mandara"
+      ],
+      "certifications": [
+        {
+          "ar": "رخصة مدرب من الاتحاد المصري للملاكمة",
+          "en": "Egyptian Boxing Federation coach license"
+        }
+      ],
+      "bio": {
+        "ar": "كريم بيدرّب الأساسيات في المندرة. أول كام حصة بيركّز على الوقفة وحركة الرجلين.",
+        "en": "Karim teaches the basics in Mandara. The first few classes concentrate on stance and footwork."
+      },
+      "initials": {
+        "ar": "ك ط",
+        "en": "KT"
+      }
     }
   ],
   "offers": [
     {
       "id": "summer-annual",
-      "title": { "ar": "خصم الصيف ٣٠٪ على السنة", "en": "Summer offer, 30% off annual plans" },
-      "description": { "ar": "كان على اشتراك ١٢ شهر في الفرعين. العرض خلص.", "en": "This was for 12-month plans at both branches. The offer has ended." },
+      "title": {
+        "ar": "خصم الصيف ٣٠٪ على السنة",
+        "en": "Summer offer, 30% off annual plans"
+      },
+      "description": {
+        "ar": "كان على اشتراك ١٢ شهر في الفرعين. العرض خلص.",
+        "en": "This was for 12-month plans at both branches. The offer has ended."
+      },
       "active": false,
       "expiresOn": "2026-08-31"
     },
     {
       "id": "bring-a-friend",
-      "title": { "ar": "اشترك مع صاحبك", "en": "Bring a friend" },
-      "description": { "ar": "لما تشتركوا سوا، الشخص التاني يدفع نص أول شهر.", "en": "Sign up together and the second person pays half for the first month." },
+      "title": {
+        "ar": "اشترك مع صاحبك",
+        "en": "Bring a friend"
+      },
+      "description": {
+        "ar": "لما تشتركوا سوا، الشخص التاني يدفع نص أول شهر.",
+        "en": "Sign up together and the second person pays half for the first month."
+      },
       "active": true
     },
     {
       "id": "student",
-      "title": { "ar": "خصم الطلبة", "en": "Student discount" },
-      "description": { "ar": "سعر شهري للطلبة في الفرعين. هات كارنيه ساري.", "en": "A lower monthly rate at both branches. Bring a valid student ID." },
+      "title": {
+        "ar": "خصم الطلبة",
+        "en": "Student discount"
+      },
+      "description": {
+        "ar": "سعر شهري للطلبة في الفرعين. هات كارنيه ساري.",
+        "en": "A lower monthly rate at both branches. Bring a valid student ID."
+      },
       "active": true
     },
     {
       "id": "black-friday-couple",
-      "title": { "ar": "عرض بلاك فرايدي لاتنين", "en": "Black Friday couple deal" },
-      "description": { "ar": "سعر خاص لاشتراك اتنين لمدة سنة لحد آخر نوفمبر. اسأل الاستقبال.", "en": "A special rate for a 12-month couple membership through November 30. Ask at reception." },
+      "title": {
+        "ar": "عرض بلاك فرايدي لاتنين",
+        "en": "Black Friday couple deal"
+      },
+      "description": {
+        "ar": "سعر خاص لاشتراك اتنين لمدة سنة لحد آخر نوفمبر. اسأل الاستقبال.",
+        "en": "A special rate for a 12-month couple membership through November 30. Ask at reception."
+      },
       "active": true,
       "expiresOn": "2026-11-30"
     }
@@ -309,8 +731,14 @@
   "testimonials": [
     {
       "id": "salma-m",
-      "name": { "ar": "سلمى م.", "en": "Salma M." },
-      "quote": { "ar": "بروح سموحة الجمعة بدري. الجو أهدى وبعرف أتمرن براحتي.", "en": "I go to Smouha early on Fridays. It’s quieter and I can train at my own pace." },
+      "name": {
+        "ar": "سلمى م.",
+        "en": "Salma M."
+      },
+      "quote": {
+        "ar": "بروح سموحة الجمعة بدري. الجو أهدى وبعرف أتمرن براحتي.",
+        "en": "I go to Smouha early on Fridays. It’s quieter and I can train at my own pace."
+      },
       "rating": 5,
       "planId": "monthly-classes",
       "branchId": "smouha",
@@ -318,8 +746,14 @@
     },
     {
       "id": "youssef-a",
-      "name": { "ar": "يوسف أ.", "en": "Youssef A." },
-      "quote": { "ar": "فرع المندرة قريب مني. الحديد كويس والسعر مناسب.", "en": "Mandara is close to me. Good weights and a fair price." },
+      "name": {
+        "ar": "يوسف أ.",
+        "en": "Youssef A."
+      },
+      "quote": {
+        "ar": "فرع المندرة قريب مني. الحديد كويس والسعر مناسب.",
+        "en": "Mandara is close to me. Good weights and a fair price."
+      },
       "rating": 4,
       "planId": "quarter",
       "branchId": "mandara",
@@ -327,8 +761,14 @@
     },
     {
       "id": "dina-h",
-      "name": { "ar": "دينا هـ.", "en": "Dina H." },
-      "quote": { "ar": "مريم صبورة جدًا في اليوجا. كنت خايفة أبدأ بس الحصة عدّت حلو.", "en": "Mariam is really patient in yoga. I was nervous to start, but it went well." },
+      "name": {
+        "ar": "دينا هـ.",
+        "en": "Dina H."
+      },
+      "quote": {
+        "ar": "مريم صبورة جدًا في اليوجا. كنت خايفة أبدأ بس الحصة عدّت حلو.",
+        "en": "Mariam is really patient in yoga. I was nervous to start, but it went well."
+      },
       "rating": 5,
       "planId": "monthly-classes",
       "branchId": "smouha",
@@ -336,8 +776,14 @@
     },
     {
       "id": "omar-k",
-      "name": { "ar": "عمر ك.", "en": "Omar K." },
-      "quote": { "ar": "المكان كويس بس الساعة ٨ بيبقى زحمة وبستنى على الأجهزة. لو رحت قبلها بساعة أحسن.", "en": "It’s a good gym, but it gets crowded at 8 PM and I have to wait for machines. An hour earlier works better." },
+      "name": {
+        "ar": "عمر ك.",
+        "en": "Omar K."
+      },
+      "quote": {
+        "ar": "المكان كويس بس الساعة ٨ بيبقى زحمة وبستنى على الأجهزة. لو رحت قبلها بساعة أحسن.",
+        "en": "It’s a good gym, but it gets crowded at 8 PM and I have to wait for machines. An hour earlier works better."
+      },
       "rating": 3,
       "planId": "monthly-iron",
       "branchId": "mandara",
@@ -345,8 +791,14 @@
     },
     {
       "id": "nadia-s",
-      "name": { "ar": "نادية س.", "en": "Nadia S." },
-      "quote": { "ar": "جربت السبيننج في المندرة. الحصة كانت أصعب مما توقعت، بس هرجع تاني.", "en": "Tried spinning in Mandara. Harder than I thought, but I’m coming back." },
+      "name": {
+        "ar": "نادية س.",
+        "en": "Nadia S."
+      },
+      "quote": {
+        "ar": "جربت السبيننج في المندرة. الحصة كانت أصعب مما توقعت، بس هرجع تاني.",
+        "en": "Tried spinning in Mandara. Harder than I thought, but I’m coming back."
+      },
       "rating": 4,
       "planId": "student",
       "branchId": "smouha",
@@ -354,8 +806,14 @@
     },
     {
       "id": "adam-f",
-      "name": { "ar": "آدم ف.", "en": "Adam F." },
-      "quote": { "ar": "استنيت أحمد خمس دقايق في أول زيارة. بعدها ورّاني مكان الأوزان وسابني أتمرن على راحتي.", "en": "Waited five minutes for Ahmed on my first visit. He showed me where the weights were and let me get on with it." },
+      "name": {
+        "ar": "آدم ف.",
+        "en": "Adam F."
+      },
+      "quote": {
+        "ar": "استنيت أحمد خمس دقايق في أول زيارة. بعدها ورّاني مكان الأوزان وسابني أتمرن على راحتي.",
+        "en": "Waited five minutes for Ahmed on my first visit. He showed me where the weights were and let me get on with it."
+      },
       "rating": 5,
       "planId": "half-year",
       "branchId": "mandara",
@@ -363,8 +821,14 @@
     },
     {
       "id": "hana-r",
-      "name": { "ar": "هنا ر.", "en": "Hana R." },
-      "quote": { "ar": "حصص اليوجا في المندرة هادية والمدربة بتصحح الوقفة. حسيت بفرق من تاني أسبوع.", "en": "Yoga at Mandara is calm and the coach corrects your posture. I felt a difference by week two." },
+      "name": {
+        "ar": "هنا ر.",
+        "en": "Hana R."
+      },
+      "quote": {
+        "ar": "حصص اليوجا في المندرة هادية والمدربة بتصحح الوقفة. حسيت بفرق من تاني أسبوع.",
+        "en": "Yoga at Mandara is calm and the coach corrects your posture. I felt a difference by week two."
+      },
       "rating": 5,
       "planId": "monthly-classes",
       "branchId": "mandara",
@@ -372,8 +836,14 @@
     },
     {
       "id": "karim-t",
-      "name": { "ar": "كريم ط.", "en": "Karim T." },
-      "quote": { "ar": "الأجهزة نضيفة ومفيش زحمة قبل الضهر. الكابتن بيشرح من غير ما تسأله.", "en": "Machines are clean and it is never crowded before noon. The coach explains without being asked." },
+      "name": {
+        "ar": "كريم ط.",
+        "en": "Karim T."
+      },
+      "quote": {
+        "ar": "الأجهزة نضيفة ومفيش زحمة قبل الضهر. الكابتن بيشرح من غير ما تسأله.",
+        "en": "Machines are clean and it is never crowded before noon. The coach explains without being asked."
+      },
       "rating": 5,
       "planId": "annual",
       "branchId": "smouha",
@@ -381,8 +851,14 @@
     },
     {
       "id": "mariam-a",
-      "name": { "ar": "مريم ع.", "en": "Mariam A." },
-      "quote": { "ar": "جربت الزومبا مجانًا وكملت. الاشتراك الطلبة مناسب جدًا.", "en": "I tried Zumba free and stayed. The student plan is a good price." },
+      "name": {
+        "ar": "مريم ع.",
+        "en": "Mariam A."
+      },
+      "quote": {
+        "ar": "جربت الزومبا مجانًا وكملت. الاشتراك الطلبة مناسب جدًا.",
+        "en": "I tried Zumba free and stayed. The student plan is a good price."
+      },
       "rating": 4,
       "planId": "student",
       "branchId": "smouha",
@@ -390,8 +866,14 @@
     },
     {
       "id": "mostafa-e",
-      "name": { "ar": "مصطفى ع.", "en": "Mostafa E." },
-      "quote": { "ar": "بنقل بين الفرعين حسب شغلي والاستقبال بيظبطها من غير رسوم تعب.", "en": "I switch branches depending on work and reception sorts it out with no hassle." },
+      "name": {
+        "ar": "مصطفى ع.",
+        "en": "Mostafa E."
+      },
+      "quote": {
+        "ar": "بنقل بين الفرعين حسب شغلي والاستقبال بيظبطها من غير رسوم تعب.",
+        "en": "I switch branches depending on work and reception sorts it out with no hassle."
+      },
       "rating": 5,
       "planId": "quarter",
       "branchId": "mandara",
@@ -399,8 +881,14 @@
     },
     {
       "id": "rana-s",
-      "name": { "ar": "رنا س.", "en": "Rana S." },
-      "quote": { "ar": "الركنة بالليل صعبة شوية، بس الجيم نفسه يستاهل.", "en": "Evening parking is a bit hard, but the gym itself is worth it." },
+      "name": {
+        "ar": "رنا س.",
+        "en": "Rana S."
+      },
+      "quote": {
+        "ar": "الركنة بالليل صعبة شوية، بس الجيم نفسه يستاهل.",
+        "en": "Evening parking is a bit hard, but the gym itself is worth it."
+      },
       "rating": 4,
       "planId": "monthly-iron",
       "branchId": "smouha",
@@ -408,8 +896,14 @@
     },
     {
       "id": "ahmed-g",
-      "name": { "ar": "أحمد ج.", "en": "Ahmed G." },
-      "quote": { "ar": "اشتركت أنا وخطيبتي اشتراك الاتنين. وفر علينا وبقينا ننتظم.", "en": "My fiancée and I took the couple plan. It saved money and kept us consistent." },
+      "name": {
+        "ar": "أحمد ج.",
+        "en": "Ahmed G."
+      },
+      "quote": {
+        "ar": "اشتركت أنا وخطيبتي اشتراك الاتنين. وفر علينا وبقينا ننتظم.",
+        "en": "My fiancée and I took the couple plan. It saved money and kept us consistent."
+      },
       "rating": 5,
       "planId": "couple",
       "branchId": "smouha",
@@ -418,44 +912,114 @@
   ],
   "faq": [
     {
-      "id": "parking",
-      "question": { "ar": "فيه ركنة للعربية؟", "en": "Is there parking?" },
-      "answer": { "ar": "الركنة في الشارع حوالين الفرعين، ومفيش جراج تابع للجيم. بالليل ممكن تاخد شوية وقت.", "en": "There’s street parking near both branches. We don’t have a private lot, and it can take a little longer in the evening." }
-    },
-    {
-      "id": "ladies-hours",
-      "question": { "ar": "إمتى مواعيد السيدات؟", "en": "When are the ladies’ hours?" },
-      "answer": { "ar": "سموحة يوم الجمعة من ٧ الصبح لـ٣ العصر للسيدات بس. يوجا السيدات في المندرة، ومواعيدها في جدول الحصص.", "en": "Smouha is ladies only on Friday from 7:00 AM to 3:00 PM. Check the schedule for ladies’ yoga in Mandara." }
+      "id": "trial",
+      "question": {
+        "ar": "ممكن أجرب حصة الأول؟",
+        "en": "Can I try a class first?"
+      },
+      "answer": {
+        "ar": "أول حصة مجانًا. ابعت اسمك ورقمك من نموذج التجربة واختار الفرع والحصة.",
+        "en": "Your first class is free. Use the trial form to leave your name and number, and pick a branch and class."
+      }
     },
     {
       "id": "freeze",
-      "question": { "ar": "ممكن أجمّد الاشتراك؟", "en": "Can I freeze my membership?" },
-      "answer": { "ar": "ينفع مرة واحدة لكل اشتراك، لحد ١٤ يوم. كلم الاستقبال قبل أول يوم تجميد.", "en": "You can freeze your membership once for up to 14 days. Speak to reception before the first day of the freeze." }
+      "question": {
+        "ar": "ممكن أجمّد الاشتراك؟",
+        "en": "Can I freeze my membership?"
+      },
+      "answer": {
+        "ar": "ينفع مرة واحدة لكل اشتراك، لحد ١٤ يوم. كلم الاستقبال قبل أول يوم تجميد.",
+        "en": "You can freeze your membership once for up to 14 days. Speak to reception before the first day of the freeze."
+      }
     },
     {
       "id": "change-branch",
-      "question": { "ar": "ممكن أنقل الاشتراك لفرع تاني؟", "en": "Can I change my branch?" },
-      "answer": { "ar": "ينفع. رسوم النقل ١٠٠ جنيه، والنقل بيتعمل مع الاستقبال.", "en": "Yes. The transfer fee is EGP 100. Reception can arrange it." }
+      "question": {
+        "ar": "ممكن أنقل الاشتراك لفرع تاني؟",
+        "en": "Can I change my branch?"
+      },
+      "answer": {
+        "ar": "ينفع. رسوم النقل ١٠٠ جنيه، والنقل بيتعمل مع الاستقبال.",
+        "en": "Yes. The transfer fee is EGP 100. Reception can arrange it."
+      }
     },
     {
-      "id": "trial",
-      "question": { "ar": "ممكن أجرب حصة الأول؟", "en": "Can I try a class first?" },
-      "answer": { "ar": "أول حصة مجانًا. ابعت اسمك ورقمك من نموذج التجربة واختار الفرع والحصة.", "en": "Your first class is free. Use the trial form to leave your name and number, and pick a branch and class." }
+      "id": "ladies-hours",
+      "question": {
+        "ar": "إمتى مواعيد السيدات؟",
+        "en": "When are the ladies’ hours?"
+      },
+      "answer": {
+        "ar": "سموحة يوم الجمعة من ٧ الصبح لـ٣ العصر للسيدات بس. يوجا السيدات في المندرة، ومواعيدها في جدول الحصص.",
+        "en": "Smouha is ladies only on Friday from 7:00 AM to 3:00 PM. Check the schedule for ladies’ yoga in Mandara."
+      }
+    },
+    {
+      "id": "personal-training",
+      "question": {
+        "ar": "ينفع أتمرن مع كابتن شخصي؟",
+        "en": "Can I train with a personal coach?"
+      },
+      "answer": {
+        "ar": "أيوه. اختار التمرين الشخصي من صفحة الانضمام أو كلم الاستقبال، والكابتن بيظبط الخطة على هدفك ومواعيدك.",
+        "en": "Yes. Choose personal training on the join page or ask reception, and the coach builds a plan around your goal and schedule."
+      }
+    },
+    {
+      "id": "health",
+      "question": {
+        "ar": "أنا مبتدئ أو عندي إصابة، أبدأ إزاي؟",
+        "en": "I'm new or injured. How do I start?"
+      },
+      "answer": {
+        "ar": "قول للكابتن على إصابتك أو حالتك الصحية قبل أول تمرين، ولو عندك مرض مزمن استشر دكتورك الأول. صالة التمرين من ١٦ سنة، والأصغر في حصة الأطفال بس.",
+        "en": "Tell the coach about any injury or health condition before your first session, and see your doctor first if you have a medical condition. The training floor is 16 and up. Younger children join the kids class only."
+      }
     },
     {
       "id": "bring",
-      "question": { "ar": "أجيب معايا إيه؟", "en": "What should I bring?" },
-      "answer": { "ar": "كوتشي نضيف وفوطة ومية. لو داخل ملاكمة أو كيك بوكسينج، اسأل الكابتن عن الجوانتي قبلها.", "en": "Bring clean trainers, a towel and water. Ask the coach about gloves before a boxing or kickboxing class." }
+      "question": {
+        "ar": "أجيب معايا إيه؟ وفيه لوكر ودش؟",
+        "en": "What should I bring? Are there lockers and showers?"
+      },
+      "answer": {
+        "ar": "كوتشي نضيف وفوطة ومية. لو داخل ملاكمة أو كيك بوكسينج اسأل الكابتن عن الجوانتي. اسأل الاستقبال عن اللوكر والدش في فرعك.",
+        "en": "Bring clean trainers, a towel and water. Ask the coach about gloves for boxing or kickboxing. Ask reception about lockers and showers at your branch."
+      }
     },
     {
-      "id": "ages",
-      "question": { "ar": "الاشتراك من سن كام؟", "en": "What’s the minimum age?" },
-      "answer": { "ar": "صالة التمرين من ١٦ سنة. الأصغر من كده في حصة الأطفال بس، حسب سن الحصة.", "en": "The training floor is for ages 16 and up. Younger children can only join the kids’ class within its listed age range." }
+      "id": "class-booking",
+      "question": {
+        "ar": "أحجز الحصص إزاي؟",
+        "en": "How do I book classes?"
+      },
+      "answer": {
+        "ar": "شوف جدول الحصص واختار الفرع والحصة، وابعت طلب التجربة أو كلم الاستقبال. الأماكن في بعض الحصص محدودة فاحجز بدري.",
+        "en": "Check the class schedule, pick a branch and class, then send a trial request or ask reception. Some classes have limited places, so book early."
+      }
+    },
+    {
+      "id": "nutrition",
+      "question": {
+        "ar": "فيه نظام تغذية؟",
+        "en": "Do you offer a nutrition plan?"
+      },
+      "answer": {
+        "ar": "أيوه، مع التمرين الشخصي وفيه متابعة تغذية. وجرب حاسبة السعرات في الموقع عشان تعرف احتياجك التقريبي.",
+        "en": "Yes, nutrition coaching comes with personal training. You can also use the calorie calculator on this site for a rough daily target."
+      }
     },
     {
       "id": "payment",
-      "question": { "ar": "ممكن أدفع إزاي؟", "en": "How can I pay?" },
-      "answer": { "ar": "كاش، فودافون كاش، إنستا باي أو كارت. الدفع في الاستقبال.", "en": "We take cash, Vodafone Cash, InstaPay and cards at reception." }
+      "question": {
+        "ar": "ممكن أدفع إزاي؟ والإلغاء والاسترجاع؟",
+        "en": "How do I pay? What about cancellation and refunds?"
+      },
+      "answer": {
+        "ar": "الدفع في الاستقبال كاش أو فودافون كاش أو إنستا باي أو كارت. سياسة الإلغاء والاسترجاع بتتأكد منها مع الاستقبال قبل الاشتراك.",
+        "en": "Pay at reception by cash, Vodafone Cash, InstaPay or card. Ask reception about the cancellation and refund policy before you subscribe."
+      }
     }
   ]
 }
