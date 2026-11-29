@@ -10,9 +10,10 @@ import { StatusBox } from './ui';
 import { HomePage, HomeReviews } from './Home';
 import { ClassesPage, ContactPage, PlansPage } from './Operations';
 import { BranchesPage, FaqPage, TrainersPage } from './Information';
+import { CalculatorPage, JoinPage } from './Growth';
 
 const content = [
-  ['plans', PlansPage], ['classes', ClassesPage], ['trainers', TrainersPage],
+  ['plans', PlansPage], ['join', JoinPage], ['classes', ClassesPage], ['trainers', TrainersPage], ['calculator', CalculatorPage],
   ['branches', BranchesPage], ['testimonials', HomeReviews], ['faq', FaqPage], ['contact', ContactPage],
 ] as const;
 
