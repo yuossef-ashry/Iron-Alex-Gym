@@ -292,3 +292,49 @@
   .ops-branch-picker button { transition: none; }
   .ops-branch-picker button:active { transform: none; }
 }
+
+/* Contact page: premium form redesign */
+.ops-contact-links li {
+  align-items: center; gap: 16px; padding: 20px 22px; border-radius: 18px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--surface-raised) 92%, #fff) 0%, var(--surface) 100%);
+  border: 1px solid var(--border); transition: transform 300ms var(--ease), border-color 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+.ops-contact-links li:hover { transform: translateY(-3px); border-color: color-mix(in srgb, #ff9a61 60%, var(--border)); box-shadow: 0 14px 32px rgba(0, 0, 0, .35); }
+.ops-contact-links li > svg { box-sizing: content-box; padding: 12px; margin: 0; border-radius: 14px; background: color-mix(in srgb, #ff9a61 14%, transparent); color: #ff9a61; }
+.ops-contact-links strong { font-size: 1.0625rem; }
+
+.ops-forms { gap: 28px; }
+.ops-form-card {
+  position: relative; overflow: hidden; padding: 28px 24px; border-radius: 24px; border: 1px solid color-mix(in srgb, #ff9a61 22%, var(--border));
+  background:
+    radial-gradient(520px 260px at 100% -10%, rgba(255, 154, 97, .16), transparent 70%),
+    linear-gradient(180deg, #232120 0%, #1b1a19 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.ops-form-card::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: 24px; block-size: 3px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, #ff9a61, #ffcfb0, #ff9a61); }
+.ops-form-card .ops-subtitle { font-size: clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing: -.01em; }
+.ops-form-card > p { max-inline-size: 38ch; line-height: 1.7; }
+.ops-form { gap: 20px; margin-block-start: 28px; }
+.ops-field { gap: 10px; font-size: .9375rem; color: var(--muted); letter-spacing: .01em; }
+.ops-field:focus-within label { color: #ff9a61; }
+.ops-form-card :is(select, input, textarea) {
+  min-block-size: 54px; padding: 14px 16px; border-radius: 14px; font-size: 1rem; color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); background: rgba(255, 255, 255, .035);
+  transition: border-color 220ms var(--ease), background-color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+.ops-form-card textarea { min-block-size: 140px; resize: vertical; line-height: 1.7; }
+.ops-form-card :is(select, input, textarea):hover { border-color: color-mix(in srgb, var(--text) 32%, transparent); }
+.ops-form-card :is(select, input, textarea):focus { outline: none; border-color: #ff9a61; background: rgba(255, 154, 97, .06); box-shadow: 0 0 0 4px rgba(255, 154, 97, .18); }
+.ops-form-card [aria-invalid="true"] { border-color: #ff9a83; box-shadow: 0 0 0 4px rgba(255, 154, 131, .12); }
+.ops-form-card .ops-submit {
+  inline-size: 100%; justify-self: stretch; min-block-size: 56px; margin-block-start: 6px; border: 0; border-radius: 14px;
+  background: linear-gradient(135deg, #ffb283 0%, #ff9a61 55%, #f07a38 100%); color: #140b05; font-size: 1.0625rem; font-weight: 800; letter-spacing: .01em;
+  box-shadow: 0 12px 28px rgba(255, 154, 97, .32); transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), filter 240ms var(--ease);
+}
+.ops-form-card .ops-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(255, 154, 97, .42); filter: brightness(1.05); }
+.ops-form-card .ops-submit:active:not(:disabled) { transform: translateY(0); }
+.ops-form-card .ops-submit:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ops-form-status { border-radius: 14px; border-color: color-mix(in srgb, #ff9a61 40%, transparent); background: rgba(255, 154, 97, .1); animation: ops-pop 420ms var(--ease); }
+@keyframes ops-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (min-width: 40rem) { .ops-form-card { padding: 40px 36px; } }
+@media (prefers-reduced-motion: reduce) { .ops-contact-links li, .ops-form-card .ops-submit, .ops-form-status { transition: none; animation: none; } .ops-contact-links li:hover { transform: none; } }
