@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import { Site } from '@/components/Site';
 import { isLanguage, localOrigin, pagePath } from '@/lib/navigation';
 import gymData from '@/data/gym.json';
+import { readResource } from '@/lib/store';
+
+export const revalidate = 3600;
 
 type RouteProps = { params: Promise<{ lang: string }> };
 
@@ -29,5 +32,9 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
 export default async function GymPage({ params }: RouteProps) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  return <Site lang={lang} />;
+  const [gym, branches, plans, classes, schedule, trainers, offers, testimonials, faq] = await Promise.all([
+    readResource('gym'), readResource('branches'), readResource('plans'), readResource('classes'), readResource('schedule'),
+    readResource('trainers'), readResource('offers'), readResource('testimonials'), readResource('faq'),
+  ]);
+  return <Site lang={lang} initial={{ gym, branches, plans, classes, schedule, trainers, offers, testimonials, faq }} />;
 }
