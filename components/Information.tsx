@@ -207,7 +207,8 @@ function FaqPinned({ items }: { items: FaqItem[] }) {
       <div ref={stick} className="faq-pin-stage">
         <SectionIntro id="faq-heading" title={t("info.faq.title")} description={t("info.faq.description")} />
         <div className="shell-width faq-pin-body">
-          <div className="faq-topics" role="tablist" aria-orientation="vertical" aria-label={t("info.faq.title")}>
+          <div className="faq-topics" role="tablist" aria-orientation="vertical" aria-label={t("info.faq.title")} style={{ "--i": active } as CSSProperties}>
+            <span className="faq-pill" aria-hidden="true" />
             {items.map((entry, index) => (
               <button
                 key={entry.id} ref={node => { tabs.current[index] = node; }} type="button" role="tab" id={`faq-tab-${entry.id}`}
@@ -219,7 +220,8 @@ function FaqPinned({ items }: { items: FaqItem[] }) {
             ))}
           </div>
           <div className="faq-panel" id="faq-panel" role="tabpanel" aria-labelledby={`faq-tab-${item.id}`} tabIndex={0}>
-            <span className="faq-step" aria-hidden="true">{number.format(active + 1)} / {number.format(count)}</span>
+            <span className="faq-bar" aria-hidden="true" style={{ "--p": (active + 1) / count } as CSSProperties}><i /></span>
+            <span className="faq-step" aria-hidden="true"><em key={active}>{number.format(active + 1)}</em> / {number.format(count)}</span>
             <h3 key={item.id}>{pick(item.question)}</h3>
             <p key={`${item.id}-a`}>{pick(item.answer)}</p>
             <div className="faq-panel-more">
