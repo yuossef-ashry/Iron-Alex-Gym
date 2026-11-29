@@ -50,12 +50,18 @@ GET returns the resource directly as JSON. Localized text uses `{ "ar": "...", "
 | GET | `/api/offers` | Offer titles, descriptions, active status and any end dates |
 | GET | `/api/testimonials` | Member names, reviews and ratings |
 | GET | `/api/faq` | Questions and answers |
-| POST | `/api/contact` | Saves a contact message in `data/messages.json` |
-| POST | `/api/trial` | Saves a trial request in `data/trials.json` |
+| POST | `/api/contact` | Delivers a contact message (see below) |
+| POST | `/api/trial` | Delivers a trial request (see below) |
 
 Send POST bodies as `application/json`. Contact accepts `name`, `email`, `message` and an optional `phone`. A trial request requires `name`, `phone`, `branch` and `preferredClass`. The branch must exist, and the class must run at that branch. Phone validation accepts Arabic and Western digits. A successful write returns HTTP `201` and `{"ok":true}`. Invalid fields return HTTP `422` with a `fields` object keyed by field name.
 
-Each submission file is created on the first successful submission and stays on local disk. Git ignores both files. GET routes expose only catalog data. Writes are serialized and replaced atomically.
+Each submission returns HTTP `201` once it is validated and delivered. Delivery works in three steps:
+
+1. **Lead webhook.** If the `LEADS_WEBHOOK_URL` environment variable is set, the submission is forwarded there as JSON (`form` is `contact` or `trial`). Point it at a Google Apps Script, Make, Zapier or Formspree endpoint to land leads in a sheet or inbox. Set it in the Vercel project settings under Environment Variables for the deployed site, or in a local `.env` file.
+2. **Local file.** Without a webhook, submissions append to `data/messages.json` and `data/trials.json` on local disk. Each file is created on the first successful submission, and Git ignores both files. Writes are serialized and replaced atomically.
+3. **Function log.** On hosts with a read-only filesystem (Vercel and similar), the local write is skipped and the validated lead is logged as a JSON line marked `demo_lead`, visible in the host's function logs, so the form still succeeds for visitors.
+
+GET routes expose only catalog data.
 
 ## Edit the demo
 

@@ -311,37 +311,109 @@
       "id": "salma-m",
       "name": { "ar": "سلمى م.", "en": "Salma M." },
       "quote": { "ar": "بروح سموحة الجمعة بدري. الجو أهدى وبعرف أتمرن براحتي.", "en": "I go to Smouha early on Fridays. It’s quieter and I can train at my own pace." },
-      "rating": 5
+      "rating": 5,
+      "planId": "monthly-classes",
+      "branchId": "smouha",
+      "date": "2026-10-14"
     },
     {
       "id": "youssef-a",
       "name": { "ar": "يوسف أ.", "en": "Youssef A." },
       "quote": { "ar": "فرع المندرة قريب مني. الحديد كويس والسعر مناسب.", "en": "Mandara is close to me. Good weights and a fair price." },
-      "rating": 4
+      "rating": 4,
+      "planId": "quarter",
+      "branchId": "mandara",
+      "date": "2026-09-03"
     },
     {
       "id": "dina-h",
       "name": { "ar": "دينا هـ.", "en": "Dina H." },
       "quote": { "ar": "مريم صبورة جدًا في اليوجا. كنت خايفة أبدأ بس الحصة عدّت حلو.", "en": "Mariam is really patient in yoga. I was nervous to start, but it went well." },
-      "rating": 5
+      "rating": 5,
+      "planId": "monthly-classes",
+      "branchId": "smouha",
+      "date": "2026-11-02"
     },
     {
       "id": "omar-k",
       "name": { "ar": "عمر ك.", "en": "Omar K." },
       "quote": { "ar": "المكان كويس بس الساعة ٨ بيبقى زحمة وبستنى على الأجهزة. لو رحت قبلها بساعة أحسن.", "en": "It’s a good gym, but it gets crowded at 8 PM and I have to wait for machines. An hour earlier works better." },
-      "rating": 3
+      "rating": 3,
+      "planId": "monthly-iron",
+      "branchId": "mandara",
+      "date": "2026-08-21"
     },
     {
       "id": "nadia-s",
       "name": { "ar": "نادية س.", "en": "Nadia S." },
       "quote": { "ar": "جربت السبيننج في المندرة. الحصة كانت أصعب مما توقعت، بس هرجع تاني.", "en": "Tried spinning in Mandara. Harder than I thought, but I’m coming back." },
-      "rating": 4
+      "rating": 4,
+      "planId": "student",
+      "branchId": "smouha",
+      "date": "2026-10-28"
     },
     {
       "id": "adam-f",
       "name": { "ar": "آدم ف.", "en": "Adam F." },
       "quote": { "ar": "استنيت أحمد خمس دقايق في أول زيارة. بعدها ورّاني مكان الأوزان وسابني أتمرن على راحتي.", "en": "Waited five minutes for Ahmed on my first visit. He showed me where the weights were and let me get on with it." },
-      "rating": 5
+      "rating": 5,
+      "planId": "half-year",
+      "branchId": "mandara",
+      "date": "2026-07-12"
+    },
+    {
+      "id": "hana-r",
+      "name": { "ar": "هنا ر.", "en": "Hana R." },
+      "quote": { "ar": "حصص اليوجا في المندرة هادية والمدربة بتصحح الوقفة. حسيت بفرق من تاني أسبوع.", "en": "Yoga at Mandara is calm and the coach corrects your posture. I felt a difference by week two." },
+      "rating": 5,
+      "planId": "monthly-classes",
+      "branchId": "mandara",
+      "date": "2026-11-09"
+    },
+    {
+      "id": "karim-t",
+      "name": { "ar": "كريم ط.", "en": "Karim T." },
+      "quote": { "ar": "الأجهزة نضيفة ومفيش زحمة قبل الضهر. الكابتن بيشرح من غير ما تسأله.", "en": "Machines are clean and it is never crowded before noon. The coach explains without being asked." },
+      "rating": 5,
+      "planId": "annual",
+      "branchId": "smouha",
+      "date": "2026-06-30"
+    },
+    {
+      "id": "mariam-a",
+      "name": { "ar": "مريم ع.", "en": "Mariam A." },
+      "quote": { "ar": "جربت الزومبا مجانًا وكملت. الاشتراك الطلبة مناسب جدًا.", "en": "I tried Zumba free and stayed. The student plan is a good price." },
+      "rating": 4,
+      "planId": "student",
+      "branchId": "smouha",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "mostafa-e",
+      "name": { "ar": "مصطفى ع.", "en": "Mostafa E." },
+      "quote": { "ar": "بنقل بين الفرعين حسب شغلي والاستقبال بيظبطها من غير رسوم تعب.", "en": "I switch branches depending on work and reception sorts it out with no hassle." },
+      "rating": 5,
+      "planId": "quarter",
+      "branchId": "mandara",
+      "date": "2026-10-05"
+    },
+    {
+      "id": "rana-s",
+      "name": { "ar": "رنا س.", "en": "Rana S." },
+      "quote": { "ar": "الركنة بالليل صعبة شوية، بس الجيم نفسه يستاهل.", "en": "Evening parking is a bit hard, but the gym itself is worth it." },
+      "rating": 4,
+      "planId": "monthly-iron",
+      "branchId": "smouha",
+      "date": "2026-09-22"
+    },
+    {
+      "id": "ahmed-g",
+      "name": { "ar": "أحمد ج.", "en": "Ahmed G." },
+      "quote": { "ar": "اشتركت أنا وخطيبتي اشتراك الاتنين. وفر علينا وبقينا ننتظم.", "en": "My fiancée and I took the couple plan. It saved money and kept us consistent." },
+      "rating": 5,
+      "planId": "couple",
+      "branchId": "smouha",
+      "date": "2026-08-08"
     }
   ],
   "faq": [

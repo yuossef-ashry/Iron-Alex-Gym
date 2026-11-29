@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ArrowUpRight, Check, Clock3, MapPin, MessageCircle, Phone, Plus } from "lucide-react";
 import { useResource, useSite } from "@/components/site-context";
 import { ResourceState, SectionIntro } from "@/components/ui";
@@ -126,15 +127,133 @@ export function BranchesPage() {
   );
 }
 
+type FaqItem = { id: string; question: { ar: string; en: string }; answer: { ar: string; en: string } };
+
+function FaqPinned({ items }: { items: FaqItem[] }) {
+  const { href, lang, pick, t } = useSite();
+  const wrap = useRef<HTMLDivElement>(null);
+  const stick = useRef<HTMLDivElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  const count = items.length;
+  const number = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en-EG");
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 960px) and (prefers-reduced-motion: no-preference)");
+    const sync = () => setPinned(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  const progress = useCallback(() => {
+    const wrapper = wrap.current;
+    const sticky = stick.current;
+    if (!wrapper || !sticky) return null;
+    const outer = wrapper.getBoundingClientRect();
+    const inner = sticky.getBoundingClientRect();
+    const range = outer.height - inner.height;
+    if (range <= 0) return null;
+    return { scrolled: Math.min(Math.max(inner.top - outer.top, 0), range), range };
+  }, []);
+
+  useEffect(() => {
+    if (!pinned) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const state = progress();
+      if (!state) return;
+      setActive(Math.min(count - 1, Math.floor((state.scrolled / state.range) * count)));
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    const container = wrap.current?.closest(".site-viewport");
+    container?.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      window.cancelAnimationFrame(frame);
+      container?.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pinned, count, progress]);
+
+  const choose = (index: number, focus = false) => {
+    if (focus) tabs.current[index]?.focus();
+    if (!pinned) { setActive(index); return; }
+    const state = progress();
+    if (!state) { setActive(index); return; }
+    const delta = ((index + 0.5) / count) * state.range - state.scrolled;
+    const container = wrap.current?.closest<HTMLElement>(".site-viewport");
+    const target = container && getComputedStyle(container).overflowY !== "visible" ? container : window;
+    target.scrollBy({ top: delta, behavior: "smooth" });
+    setActive(index);
+  };
+
+  const onKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const forward = event.key === "ArrowDown";
+    const backward = event.key === "ArrowUp";
+    if (event.key === "Home") { event.preventDefault(); choose(0, true); }
+    else if (event.key === "End") { event.preventDefault(); choose(count - 1, true); }
+    else if (forward || backward) { event.preventDefault(); choose((index + (forward ? 1 : -1) + count) % count, true); }
+  };
+
+  const item = items[active];
+  return (
+    <div ref={wrap} className="faq-pin" data-pinned={pinned || undefined} style={{ "--faq-steps": count } as CSSProperties}>
+      <div ref={stick} className="faq-pin-stage">
+        <SectionIntro id="faq-heading" title={t("info.faq.title")} description={t("info.faq.description")} />
+        <div className="shell-width faq-pin-body">
+          <div className="faq-topics" role="tablist" aria-orientation="vertical" aria-label={t("info.faq.title")} style={{ "--i": active } as CSSProperties}>
+            <span className="faq-pill" aria-hidden="true" />
+            {items.map((entry, index) => (
+              <button
+                key={entry.id} ref={node => { tabs.current[index] = node; }} type="button" role="tab" id={`faq-tab-${entry.id}`}
+                aria-selected={index === active} aria-controls="faq-panel" tabIndex={index === active ? 0 : -1}
+                className="faq-topic" onClick={() => choose(index)} onKeyDown={event => onKey(event, index)}
+              >
+                <b>{number.format(index + 1)}</b><span>{pick(entry.question)}</span>
+              </button>
+            ))}
+          </div>
+          <div className="faq-panel" id="faq-panel" role="tabpanel" aria-labelledby={`faq-tab-${item.id}`} tabIndex={0}>
+            <span className="faq-bar" aria-hidden="true" style={{ "--p": (active + 1) / count } as CSSProperties}><i /></span>
+            <span className="faq-step" aria-hidden="true"><em key={active}>{number.format(active + 1)}</em> / {number.format(count)}</span>
+            <h3 key={item.id}>{pick(item.question)}</h3>
+            <p key={`${item.id}-a`}>{pick(item.answer)}</p>
+            <div className="faq-panel-more">
+              <MessageCircle size={20} aria-hidden="true" />
+              <span>{t("info.faq.more")}</span>
+              <a href={href("contact")} className="button button--primary">{t("info.faq.contact")}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function FaqPage() {
   const { href, pick, t } = useSite();
   const faq = useResource("faq");
 
+  if (!faq.data) {
+    return (
+      <>
+        <SectionIntro id="faq-heading" title={t("info.faq.title")} description={t("info.faq.description")} />
+        <div className="shell-width iron-info-content"><ResourceState error={faq.error} retry={faq.retry} /></div>
+      </>
+    );
+  }
   return (
     <>
-      <SectionIntro id="faq-heading" title={t("info.faq.title")} description={t("info.faq.description")} />
-      <div className="shell-width iron-info-content">
-        {faq.data ? (
+      <div className="faq-desktop"><FaqPinned items={faq.data} /></div>
+      <div className="faq-mobile">
+        <SectionIntro id="faq-heading-mobile" title={t("info.faq.title")} description={t("info.faq.description")} />
+        <div className="shell-width iron-info-content">
           <div className="iron-faq-layout">
             <div className="iron-faq-list">
               {faq.data.map((item, index) => (
@@ -151,7 +270,7 @@ export function FaqPage() {
               <a href={href("contact")} className="button button--primary">{t("info.faq.contact")}</a>
             </aside>
           </div>
-        ) : <ResourceState error={faq.error} retry={faq.retry} />}
+        </div>
       </div>
     </>
   );

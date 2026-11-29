@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { ArrowRight, CalendarDays, ChevronRight, Clock3, MapPin, Star, Tag } from 'lucide-react';
-import { days, type Day, type Lang, type ScheduleSlot } from '@/lib/model';
+import { days, type Day, type Lang, type ScheduleSlot, type Testimonial } from '@/lib/model';
 import { useResource, useSite } from './site-context';
 import { ResourceState } from './ui';
 
@@ -112,21 +112,41 @@ function LocationCards() {
 }
 
 export function HomeReviews() {
-  const { t, pick } = useSite();
+  const { lang, t, pick } = useSite();
   const { data, error, retry } = useResource('testimonials');
+  const { data: branches } = useResource('branches');
+  const { data: plans } = useResource('plans');
+  const monthYear = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const card = (review: Testimonial, hidden: boolean) => {
+    const branch = branches?.find(item => item.id === review.branchId);
+    const plan = plans?.items.find(item => item.id === review.planId);
+    const name = pick(review.name);
+    return (
+      <figure className="panel review-card" key={`${review.id}-${hidden}`} aria-hidden={hidden || undefined}>
+        <span className="rating" aria-label={`${review.rating} ${t('starsOutOf')}`} role="img">
+          {Array.from({ length: 5 }, (_, index) => <Star key={index} size={16} fill={index < review.rating ? 'currentColor' : 'none'} aria-hidden />)}
+        </span>
+        <blockquote>{pick(review.quote)}</blockquote>
+        <figcaption>
+          <span className="review-avatar" aria-hidden>{Array.from(name)[0]}</span>
+          <span className="review-meta">
+            <strong>{name}</strong>
+            <span>{[plan && pick(plan.name), branch && pick(branch.name)].filter(Boolean).join(' · ')}</span>
+            <time dateTime={review.date}>{monthYear.format(new Date(`${review.date}T00:00:00Z`))}</time>
+          </span>
+        </figcaption>
+      </figure>
+    );
+  };
   return (
     <div className="home-reviews shell-width">
       <h2 id="testimonials-heading">{t('reviewsTitle')}</h2>
       {data ? (
-        <div className="reviews-grid">
-          {data.map(review => (
-            <figure className="panel review-card" key={review.id}>
-              <span className="rating" aria-label={`${review.rating} ${t('starsOutOf')}`} role="img">
-                {Array.from({ length: 5 }, (_, index) => <Star key={index} size={16} fill={index < review.rating ? 'currentColor' : 'none'} aria-hidden />)}
-              </span>
-              <blockquote>{pick(review.quote)}</blockquote><figcaption>{pick(review.name)}</figcaption>
-            </figure>
-          ))}
+        <div className="reviews-marquee" dir={lang === 'ar' ? 'rtl' : 'ltr'} role="group" aria-labelledby="testimonials-heading" tabIndex={0}>
+          <div className="reviews-track">
+            {data.map(review => card(review, false))}
+            {data.map(review => card(review, true))}
+          </div>
         </div>
       ) : <ResourceState error={error} retry={retry} />}
     </div>

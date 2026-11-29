@@ -105,7 +105,7 @@ function TimeRange({ slot }: { slot: ScheduleSlot }) {
 export function ClassesPage() {
   const { branch, setBranch, t, pick, href } = useSite();
   const { number } = useFormats();
-  const [day, setDay] = useState<Day | "all">("all");
+  const [day, setDay] = useState<Day | "all">(week[0]);
   const [type, setType] = useState("all");
   const branches = useResource("branches");
   const classes = useResource("classes");
