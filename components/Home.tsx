@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, CalendarDays, ChevronRight, Clock3, MapPin, Star, Tag } from 'lucide-react';
 import { days, type Day, type Lang, type ScheduleSlot, type Testimonial } from '@/lib/model';
@@ -153,25 +154,84 @@ export function HomeReviews() {
   );
 }
 
+function Count({ to }: { to: number }) {
+  const { lang } = useSite();
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(to); return; }
+    let frame = 0; const start = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / 1400);
+      setValue(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [to]);
+  return <bdi>{new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-EG').format(value)}</bdi>;
+}
+
+function HeroStats() {
+  const { gym, lang } = useSite();
+  const branches = useResource('branches');
+  const trainers = useResource('trainers');
+  const classes = useResource('classes');
+  const years = Math.max(1, new Date().getFullYear() - Number(gym.founded));
+  const items = [
+    { n: years, ar: 'سنة خبرة', en: 'years open' },
+    { n: branches.data?.length ?? 2, ar: 'فرعين', en: 'branches' },
+    { n: trainers.data?.length ?? 0, ar: 'مدرب', en: 'coaches' },
+    { n: classes.data?.length ?? 0, ar: 'نوع حصص', en: 'class types' },
+  ].filter(item => item.n > 0);
+  return (
+    <ul className="hero-stats" aria-label={lang === 'ar' ? 'أرقامنا' : 'Our numbers'}>
+      {items.map((item, index) => (
+        <li key={item.en} style={{ animationDelay: `${700 + index * 120}ms` }}><strong><Count to={item.n} /></strong><span>{lang === 'ar' ? item.ar : item.en}</span></li>
+      ))}
+    </ul>
+  );
+}
+
+function useHeroParallax(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const scroller = (document.querySelector('.site-viewport') as HTMLElement | null) ?? window;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const top = scroller instanceof Window ? window.scrollY : scroller.scrollTop;
+      ref.current?.style.setProperty('--py', `${Math.min(top, 600) * 0.08}px`);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    return () => { scroller.removeEventListener('scroll', onScroll); if (frame) cancelAnimationFrame(frame); };
+  }, [ref]);
+}
+
 export function HomePage() {
   const { gym, href, t, pick } = useSite();
+  const photo = useRef<HTMLElement>(null);
+  useHeroParallax(photo);
 
   return (
     <>
       <section className="home-hero shell-width">
         <div className="hero-copy flex flex-col items-start">
           <p className="eyebrow hero-location"><MapPin size={18} aria-hidden />{t('city')}</p>
-          <h1 id="home-heading">{t('heroTitle')} <span>{t('heroTitleEnd')}</span></h1>
+          <h1 id="home-heading" className="hero-reveal">{`${t('heroTitle')} `.split(' ').filter(Boolean).map((word, index) => <i key={index} style={{ animationDelay: `${120 + index * 90}ms` }}>{word}&nbsp;</i>)}<span>{t('heroTitleEnd')}</span></h1>
           <p className="hero-description">{pick(gym.tagline)}</p>
           <div className="hero-actions flex flex-wrap gap-3">
             <a href={href('trial')} className="button button--primary">{t('trialCta')}<ArrowRight className="mirror" size={19} aria-hidden /></a>
             <a href={href('plans')} className="button">{t('plansCta')}</a>
           </div>
+          <HeroStats />
           <p className="hero-founded">{t('since')} <bdi>{gym.founded}</bdi></p>
         </div>
-        <figure className="hero-photo">
+        <figure className="hero-photo" ref={photo}>
           <Image src="/iron-gym-floor.webp" alt={t('heroImageAlt')} fill sizes="(min-width: 1024px) 52vw, 96vw" preload unoptimized />
+          <span className="hero-glow" aria-hidden />
         </figure>
+        <a className="hero-cue" href={href('plans')} aria-label={t('plansCta')}><span /></a>
       </section>
 
       <div className="home-now shell-width">
