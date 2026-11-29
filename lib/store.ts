@@ -106,7 +106,7 @@ async function forwardSubmission(webhook: string, filename: SubmissionFile, reco
   const response = await fetch(webhook, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ source: "iron-alex-gym", form: filename.replace(/\.json$/, ""), ...record }),
+    body: JSON.stringify({ source: "iron-alex-gym", form: filename.startsWith("trial") ? "Trial request" : "Contact", ...record }),
   });
   if (!response.ok) throw new Error(`Lead webhook responded with HTTP ${response.status}`);
 }
