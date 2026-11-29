@@ -80,7 +80,7 @@ export async function readResource<K extends Resource>(resource: K): Promise<Res
   return resources[resource](await readSeed());
 }
 
-type SubmissionFile = "messages.json" | "trials.json";
+type SubmissionFile = "messages.json" | "trials.json" | "joins.json";
 type SubmissionRecord = Record<string, string> & { id: string; createdAt: string };
 const pendingWrites: Partial<Record<SubmissionFile, Promise<void>>> = {};
 
