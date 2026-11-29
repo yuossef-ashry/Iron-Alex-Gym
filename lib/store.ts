@@ -81,30 +81,63 @@ export async function readResource<K extends Resource>(resource: K): Promise<Res
 }
 
 type SubmissionFile = "messages.json" | "trials.json";
+type SubmissionRecord = Record<string, string> & { id: string; createdAt: string };
 const pendingWrites: Partial<Record<SubmissionFile, Promise<void>>> = {};
 
-export function saveSubmission(filename: SubmissionFile, data: Record<string, string>) {
-  const record = { ...data, id: randomUUID(), createdAt: new Date().toISOString() };
-  const previous = pendingWrites[filename] ?? Promise.resolve();
-  const write = previous.then(async () => {
-    const records = await readJson<unknown[]>(filename).catch((error: NodeJS.ErrnoException) => {
-      if (error.code === "ENOENT") return [];
-      throw error;
-    });
-    if (!Array.isArray(records)) throw new Error("Invalid submission store");
+async function writeSubmissionLocal(filename: SubmissionFile, record: SubmissionRecord) {
+  const records = await readJson<unknown[]>(filename).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  if (!Array.isArray(records)) throw new Error("Invalid submission store");
 
-    const destination = path.join(dataDirectory, filename);
-    const temporary = path.join(dataDirectory, `.${filename}.${record.id}.tmp`);
+  const destination = path.join(dataDirectory, filename);
+  const temporary = path.join(dataDirectory, `.${filename}.${record.id}.tmp`);
+  try {
+    const contents = JSON.stringify([...records, record], null, 2) + "\n";
+    await writeFile(temporary, contents, { encoding: "utf8", flag: "wx" });
+    await rename(temporary, destination);
+  } finally {
+    await rm(temporary, { force: true });
+  }
+}
+
+async function forwardSubmission(webhook: string, filename: SubmissionFile, record: SubmissionRecord) {
+  const response = await fetch(webhook, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ source: "iron-alex-gym", form: filename.replace(/\.json$/, ""), ...record }),
+  });
+  if (!response.ok) throw new Error(`Lead webhook responded with HTTP ${response.status}`);
+}
+
+export async function saveSubmission(filename: SubmissionFile, data: Record<string, string>) {
+  const record: SubmissionRecord = { ...data, id: randomUUID(), createdAt: new Date().toISOString() };
+
+  // A deployed lead inbox (Google Apps Script, Make, Zapier, Formspree…) takes
+  // precedence. Set LEADS_WEBHOOK_URL in the host's environment to enable it.
+  const webhook = process.env.LEADS_WEBHOOK_URL;
+  if (webhook) {
     try {
-      const contents = JSON.stringify([...records, record], null, 2) + "\n";
-      await writeFile(temporary, contents, { encoding: "utf8", flag: "wx" });
-      await rename(temporary, destination);
-    } finally {
-      await rm(temporary, { force: true });
+      await forwardSubmission(webhook, filename, record);
+      return;
+    } catch (error) {
+      console.error("Lead webhook delivery failed; falling back to local storage.", error);
+    }
+  }
+
+  const previous = pendingWrites[filename] ?? Promise.resolve();
+  const write = previous.then(() => writeSubmissionLocal(filename, record)).catch(error => {
+    // Serverless filesystems (Vercel and similar) are read-only or ephemeral.
+    // Keep the validated lead in the function log instead of failing the
+    // visitor's submission, so the form works on every host.
+    console.log(JSON.stringify({ demo_lead: true, stored: "function-log-only", file: filename, record }));
+    if (!(error instanceof Error && "code" in error)) {
+      console.error("Unexpected submission storage error.", error);
     }
   });
 
   // A failed submission must not prevent the next request from writing.
-  pendingWrites[filename] = write.catch(() => {});
+  pendingWrites[filename] = write;
   return write;
 }
