@@ -79,3 +79,4 @@ GET routes expose only catalog data.
 
 The responsive review covered both languages, including full-page captures at 390 × 844, 820 × 1180 and 1440 × 960.
 
+
