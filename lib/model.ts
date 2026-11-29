@@ -99,6 +99,9 @@ export type Testimonial = {
   name: Localized;
   quote: Localized;
   rating: 3 | 4 | 5;
+  planId: string;
+  branchId: string;
+  date: string;
 };
 
 export type Faq = {
