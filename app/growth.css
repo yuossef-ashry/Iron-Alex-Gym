@@ -58,3 +58,36 @@
 .gx-upsell p { margin: 0; color: var(--muted); font-size: 14px; }
 @media (min-width: 860px) { .gx-calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .gx-form { padding: 30px; } }
 @media (prefers-reduced-motion: reduce) { .gx-confetti span, .gx-done, .gx-plan, .gx-submit, .gx-ring-fg { animation: none; transition: none; } }
+
+/* Hero motion */
+.hero-reveal i { display: inline-block; font-style: normal; opacity: 0; transform: translateY(26px) scale(.98); filter: blur(8px); animation: hx-word 700ms cubic-bezier(.2,.8,.2,1) forwards; }
+.hero-reveal span { animation: hx-word 800ms 420ms cubic-bezier(.2,.8,.2,1) both; background: linear-gradient(100deg, #ff9a61, #ffd2b0, #ff9a61); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hx-word 800ms 420ms cubic-bezier(.2,.8,.2,1) both, hx-shine 5s 1.4s ease-in-out infinite; }
+@keyframes hx-word { from { opacity: 0; transform: translateY(26px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes hx-shine { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.hero-copy .eyebrow, .hero-description, .hero-actions { animation: hx-up 700ms cubic-bezier(.2,.8,.2,1) both; }
+.hero-description { animation-delay: 380ms; } .hero-actions { animation-delay: 520ms; }
+@keyframes hx-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hero-photo { animation: hx-photo 1000ms cubic-bezier(.2,.8,.2,1) both; box-shadow: 0 30px 80px rgba(255,120,40,.12); }
+@keyframes hx-photo { from { opacity: 0; transform: scale(.94) translateY(20px); clip-path: inset(8% 8% 8% 8% round 22px); } to { opacity: 1; transform: none; clip-path: inset(0 round 22px); } }
+.hero-photo img { transform: translateY(var(--py, 0px)) scale(1.12); animation: hx-ken 18s ease-in-out infinite alternate; will-change: transform; }
+@keyframes hx-ken { from { transform: translateY(var(--py, 0px)) scale(1.06); } to { transform: translateY(var(--py, 0px)) scale(1.16) translateX(-1.5%); } }
+.hero-glow { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,190,140,.22) 50%, transparent 65%); transform: translateX(-120%); animation: hx-sweep 6s 1.6s ease-in-out infinite; }
+@keyframes hx-sweep { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+.hero-actions .button--primary { box-shadow: 0 0 0 0 rgba(255,154,97,.55); animation: hx-up 700ms 520ms cubic-bezier(.2,.8,.2,1) both, hx-pulse 2.6s 1.6s ease-out infinite; }
+@keyframes hx-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,154,97,.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(255,154,97,0); } }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 22px 0 0; padding: 0; }
+.hero-stats li { display: grid; gap: 2px; min-width: 88px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.03); text-align: center; animation: hx-up 600ms cubic-bezier(.2,.8,.2,1) both; }
+.hero-stats strong { font-size: 24px; font-weight: 900; color: #ffb280; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero-stats span { font-size: 12px; color: var(--muted); }
+.hero-cue { display: none; }
+@media (min-width: 960px) and (min-height: 640px) {
+  .hero-cue { display: grid; place-items: start center; position: absolute; inset-inline-start: 50%; inset-block-end: 6px; width: 26px; height: 42px; border: 2px solid var(--border); border-radius: 14px; opacity: .8; }
+  .hero-cue span { width: 4px; height: 8px; margin-top: 8px; border-radius: 4px; background: #ff9a61; animation: hx-cue 1.8s ease-in-out infinite; }
+  .home-hero { position: relative; }
+}
+@keyframes hx-cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal i, .hero-reveal span, .hero-copy .eyebrow, .hero-description, .hero-actions, .hero-photo, .hero-photo img, .hero-glow, .hero-actions .button--primary, .hero-stats li, .hero-cue span { animation: none !important; opacity: 1; transform: none; filter: none; clip-path: none; }
+  .hero-reveal span { color: var(--accent); background: none; }
+  .hero-photo img { transform: scale(1.04); }
+}
