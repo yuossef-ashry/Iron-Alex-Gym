@@ -1,0 +1,21 @@
+{
+  "info.trainers.title": { "ar": "اتعرّف على الكباتن", "en": "Meet the coaches" },
+  "info.trainers.description": { "ar": "اعرف مين بيدرّب في كل فرع وتخصصه إيه.", "en": "Find the right coach for your class or training plan at either branch." },
+  "info.trainers.experience": { "ar": "سنين الخبرة", "en": "Years coaching" },
+  "info.trainers.branch": { "ar": "الفرع", "en": "Branch" },
+  "info.trainers.certifications": { "ar": "الشهادات", "en": "Certifications" },
+  "info.branches.region": { "ar": "الإسكندرية، مصر", "en": "Alexandria, Egypt" },
+  "info.branches.title": { "ar": "فروع الجيم", "en": "Find your branch" },
+  "info.branches.description": { "ar": "شوف مواعيد كل فرع والخدمات اللي فيه قبل ما تيجي.", "en": "Check opening hours and what’s available at Smouha and Mandara." },
+  "info.branches.hours": { "ar": "مواعيد الشغل", "en": "Opening hours" },
+  "info.branches.phone": { "ar": "تليفون الفرع", "en": "Branch phone" },
+  "info.branches.features": { "ar": "الموجود في الفرع", "en": "At this branch" },
+  "info.branches.notes": { "ar": "مواعيد خاصة وملاحظات", "en": "Special hours and notes" },
+  "info.branches.map": { "ar": "افتح على خرائط جوجل", "en": "Open in Google Maps" },
+  "info.branches.plans": { "ar": "شوف الاشتراكات", "en": "View plans" },
+  "info.faq.title": { "ar": "الأسئلة الشائعة", "en": "Frequently asked questions" },
+  "info.faq.description": { "ar": "من أول ركنة العربية لحد الاشتراك. دي إجابات الأسئلة اللي بتتكرر عندنا.", "en": "From parking to paying for a membership, here’s what people ask us most." },
+  "info.faq.more": { "ar": "عندك سؤال تاني؟", "en": "Still have a question?" },
+  "info.faq.moreDescription": { "ar": "ابعت لنا سؤالك أو كلم الفرع قبل ما تيجي.", "en": "Send us a message or call the branch before you visit." },
+  "info.faq.contact": { "ar": "كلمنا", "en": "Contact the gym" }
+}

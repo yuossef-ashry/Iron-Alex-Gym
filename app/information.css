@@ -1,0 +1,389 @@
+.iron-info-content {
+  padding-block: 32px 64px;
+}
+
+.iron-info-grid,
+.iron-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.iron-trainer-card,
+.iron-branch-card,
+.iron-faq-contact,
+.iron-faq-list details {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.iron-info-content :is(h3, h4) {
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.iron-info-content :is(p, dd, li, address) {
+  text-wrap: pretty;
+}
+
+.iron-trainer-card,
+.iron-trainer-body,
+.iron-branch-card,
+.iron-branch-details,
+.iron-faq-contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.iron-trainer-heading {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  border-block-end: 1px solid var(--border);
+}
+
+.iron-trainer-avatar,
+.iron-info-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+}
+
+.iron-trainer-avatar {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+.iron-info-content .iron-trainer-heading h3 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.iron-trainer-heading p {
+  margin: 2px 0 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.iron-trainer-body {
+  flex: 1;
+  gap: 24px;
+  padding: 24px;
+}
+
+.iron-trainer-bio {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.iron-trainer-facts,
+.iron-branch-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: auto 0 0;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--border);
+}
+
+.iron-trainer-facts dt,
+.iron-branch-facts dt {
+  margin-block-end: 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.iron-trainer-facts dd,
+.iron-branch-facts dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.iron-trainer-certifications {
+  grid-column: 1 / -1;
+}
+
+.iron-branch-card {
+  gap: 24px;
+  padding: 24px;
+}
+
+.iron-branch-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.iron-info-icon {
+  border-radius: 0.75rem;
+  color: var(--accent);
+}
+
+.iron-info-content :is(.iron-branch-heading, .iron-faq-contact) h3 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.iron-branch-heading address {
+  margin-block-start: 4px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-style: normal;
+}
+
+.iron-branch-facts {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding-block-start: 16px;
+}
+
+.iron-branch-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iron-branch-facts dt svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.iron-branch-facts dd {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.iron-branch-facts dd a {
+  display: inline-flex;
+  align-items: flex-start;
+  min-block-size: 44px;
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 4px;
+}
+
+.iron-branch-facts dd a:hover {
+  color: var(--accent);
+}
+
+.iron-branch-details {
+  gap: 16px;
+}
+
+.iron-info-content .iron-branch-details h4 {
+  margin-block-end: 8px;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.iron-branch-features,
+.iron-branch-notes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.iron-branch-features {
+  padding: 0;
+  list-style: none;
+}
+
+.iron-branch-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.iron-branch-features svg {
+  flex: none;
+  margin-block-start: 2px;
+  color: var(--accent);
+}
+
+.iron-branch-notes {
+  list-style: disc;
+  padding-inline-start: 16px;
+}
+
+.iron-branch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: auto;
+}
+
+.iron-branch-actions > a {
+  min-block-size: 44px;
+  flex: 1 0 auto;
+  max-inline-size: 100%;
+}
+
+.iron-info-direction {
+  flex: none;
+}
+
+[dir="rtl"] .iron-info-direction {
+  transform: scaleX(-1);
+}
+
+.iron-faq-list {
+  display: grid;
+  gap: 8px;
+}
+
+.iron-faq-list details[open] {
+  border-color: color-mix(in srgb, var(--accent) 46%, var(--border));
+}
+
+.iron-faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 64px;
+  padding: 12px 16px;
+  border-radius: inherit;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.iron-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.iron-faq-list summary:hover {
+  background: var(--surface-raised);
+}
+
+.iron-faq-list summary svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iron-faq-list details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.iron-faq-list p {
+  max-inline-size: 65ch;
+  margin: 0;
+  padding: 0 16px 16px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.iron-faq-contact {
+  align-items: flex-start;
+  align-self: start;
+  gap: 12px;
+  padding: 24px;
+  background: var(--surface-raised);
+}
+
+.iron-faq-contact p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.iron-faq-contact .button {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  margin-block-start: 4px;
+}
+
+@media (min-width: 640px) {
+  .iron-trainer-grid,
+  .iron-branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .iron-info-content {
+    padding-block: 40px 80px;
+  }
+
+  .iron-info-grid,
+  .iron-faq-layout {
+    gap: 24px;
+  }
+
+  .iron-faq-layout {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  }
+
+  .iron-faq-list summary {
+    padding-inline: 24px;
+  }
+
+  .iron-faq-list p {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .iron-trainer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .iron-trainer-heading {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .iron-trainer-avatar {
+    inline-size: 64px;
+    block-size: 64px;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  .iron-branch-card,
+  .iron-faq-contact {
+    padding: 32px;
+  }
+
+  .iron-branch-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iron-faq-list summary svg {
+    transition: none;
+  }
+}
