@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Globe2, Menu, MessageCircle, X } from 'lucide-react';
-import type { Branch, BranchId, Lang } from '@/lib/model';
+import type { Branch, BranchId, Lang, ResourceMap } from '@/lib/model';
 import { pagePath, pages, resolveLegacySection, type PageName } from '@/lib/navigation';
 import bootstrap from '@/data/ui.json';
-import { SiteContext, useResource, useSite } from './site-context';
+import { SeedContext, SiteContext, useResource, useSite } from './site-context';
 import { StatusBox } from './ui';
 import { HomePage, HomeReviews } from './Home';
 import { ClassesPage, ContactPage, PlansPage } from './Operations';
@@ -124,7 +124,11 @@ function WhatsApp({ selected }: { selected?: Branch }) {
   );
 }
 
-export function Site({ lang }: { lang: Lang }) {
+export function Site({ lang, initial }: { lang: Lang; initial?: Partial<ResourceMap> }) {
+  return <SeedContext.Provider value={initial ?? null}><SiteInner lang={lang} /></SeedContext.Provider>;
+}
+
+function SiteInner({ lang }: { lang: Lang }) {
   const { data: gym, error, retry } = useResource('gym');
   const { data: branches } = useResource('branches');
   const [branch, updateBranch] = useState<BranchId>('smouha');
