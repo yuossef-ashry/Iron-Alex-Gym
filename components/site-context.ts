@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { BranchId, Gym, Lang, Localized, Resource, ResourceMap } from '@/lib/model';
 
+export const SeedContext = createContext<Partial<ResourceMap> | null>(null);
+
 type SiteContextValue = {
   lang: Lang;
   gym: Gym;
@@ -38,7 +40,9 @@ function loadResource<K extends Resource>(key: K): Promise<ResourceMap[K]> {
 }
 
 export function useResource<K extends Resource>(key: K) {
-  const [data, setData] = useState<ResourceMap[K]>();
+  const seed = useContext(SeedContext);
+  const seeded = seed?.[key];
+  const [data, setData] = useState<ResourceMap[K] | undefined>(seeded as ResourceMap[K] | undefined);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const retry = useCallback(() => {
@@ -47,6 +51,7 @@ export function useResource<K extends Resource>(key: K) {
   }, []);
 
   useEffect(() => {
+    if (attempt === 0 && seeded !== undefined) return;
     let active = true;
     loadResource(key)
       .then(value => {
@@ -58,7 +63,7 @@ export function useResource<K extends Resource>(key: K) {
         if (active) setError(true);
       });
     return () => { active = false; };
-  }, [key, attempt]);
+  }, [key, attempt, seeded]);
 
   return { data, error, retry };
 }

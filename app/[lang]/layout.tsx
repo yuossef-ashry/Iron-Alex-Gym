@@ -5,6 +5,7 @@ import '@fontsource-variable/cairo';
 import '../globals.css';
 import '../operations.css';
 import '../information.css';
+import '../growth.css';
 import { isLanguage, languages } from '@/lib/navigation';
 
 export function generateStaticParams() {

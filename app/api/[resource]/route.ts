@@ -89,9 +89,53 @@ export async function GET(_request: Request, { params }: Context) {
   }
 }
 
+const joinSlots = ["morning", "afternoon", "evening"];
+
+async function handleJoin(body: Record<string, unknown>, fields: Fields, name: string, gender: string) {
+  const phone = normalizePhone(readText(body, fields, "phone", 40));
+  if (!fields.phone && !/^\+?[0-9]{8,15}$/.test(phone)) fields.phone = "invalid";
+  const kind = readText(body, fields, "kind", 20);
+  const branch = readText(body, fields, "branch", 80);
+  const plan = readText(body, fields, "plan", 80, true);
+  const coach = readText(body, fields, "coach", 80, true);
+  const slot = readText(body, fields, "slot", 20, true);
+  const friendName = readText(body, fields, "friendName", 100, true);
+  const friendPhone = normalizePhone(readText(body, fields, "friendPhone", 40, true));
+  try {
+    const { branches, plans, trainers } = await readSeed();
+    if (!branches.some(item => item.id === branch)) fields.branch = "invalid";
+    if (kind !== "join" && kind !== "pt" && kind !== "friend") fields.kind = "invalid";
+    let label = "";
+    let form = "";
+    let detail = "";
+    if (kind === "join") {
+      const found = plans.items.find(item => item.id === plan);
+      if (!found) fields.plan = "invalid";
+      else { form = "Join request"; label = found.name.en; detail = `Plan: ${found.name.en}`; }
+    } else if (kind === "pt") {
+      const pack = plans.addOns.find(item => item.id === plan && item.id.startsWith("pt-"));
+      const trainer = trainers.find(item => item.id === coach);
+      if (!pack) fields.plan = "invalid";
+      if (!trainer) fields.coach = "invalid";
+      else if (!trainer.branchIds.includes(branch as never)) fields.coach = "mismatch";
+      if (!joinSlots.includes(slot)) fields.slot = "invalid";
+      if (pack && trainer) { form = "PT request"; label = `${trainer.name.en} / ${pack.name.en}`; detail = `Coach: ${trainer.name.en}. Package: ${pack.name.en}. Preferred time: ${slot}`; }
+    } else if (kind === "friend") {
+      if (!friendName) fields.friendName = "required";
+      if (!/^\+?[0-9]{8,15}$/.test(friendPhone)) fields.friendPhone = "invalid";
+      form = "Friend invite"; label = "Bring a friend"; detail = `Friend: ${friendName} ${friendPhone}`;
+    }
+    if (Object.keys(fields).length) return failure(422, "validation", fields);
+    await saveSubmission("joins.json", { form, name, phone, branch, preferredClass: label, message: detail, ...(gender && { gender }) });
+    return Response.json({ ok: true }, { status: 201, headers: noStore });
+  } catch {
+    return failure(503, "unavailable");
+  }
+}
+
 export async function POST(request: Request, { params }: Context) {
   const { resource } = await params;
-  if (resource !== "contact" && resource !== "trial") {
+  if (resource !== "contact" && resource !== "trial" && resource !== "join") {
     if (isResource(resource)) return failure(405, "method_not_allowed", undefined, "GET, HEAD");
     return failure(404, "not_found");
   }
@@ -100,6 +144,9 @@ export async function POST(request: Request, { params }: Context) {
   if (body instanceof Response) return body;
   const fields: Fields = {};
   const name = readText(body, fields, "name", 100);
+  const genderRaw = typeof body.gender === "string" ? body.gender.trim().toLowerCase() : "";
+  const gender = genderRaw === "male" ? "Male" : genderRaw === "female" ? "Female" : "";
+  if (resource === "join") return handleJoin(body, fields, name, gender);
   const rawPhone = readText(body, fields, "phone", 40, resource === "contact");
   const phone = normalizePhone(rawPhone);
   if (!fields.phone && (rawPhone || resource === "trial") && !/^\+?[0-9]{8,15}$/.test(phone)) {
@@ -112,7 +159,7 @@ export async function POST(request: Request, { params }: Context) {
       const message = readText(body, fields, "message", 2000);
       if (!fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = "invalid";
       if (Object.keys(fields).length) return failure(422, "validation", fields);
-      await saveSubmission("messages.json", { name, email, ...(phone && { phone }), message });
+      await saveSubmission("messages.json", { name, email, ...(phone && { phone }), ...(gender && { gender }), message });
     } else {
       const branch = readText(body, fields, "branch", 80);
       const preferredClass = readText(body, fields, "preferredClass", 80);
@@ -123,7 +170,7 @@ export async function POST(request: Request, { params }: Context) {
       if (!selectedClass) fields.preferredClass = "invalid";
       else if (!fields.branch && selectedClass.branchId !== branch) fields.preferredClass = "mismatch";
       if (Object.keys(fields).length) return failure(422, "validation", fields);
-      await saveSubmission("trials.json", { name, phone, branch, preferredClass });
+      await saveSubmission("trials.json", { name, phone, branch, preferredClass, ...(gender && { gender }) });
     }
     return Response.json({ ok: true }, { status: 201, headers: noStore });
   } catch {

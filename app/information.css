@@ -398,7 +398,8 @@
   .faq-pin[data-pinned] .faq-pin-stage { position: sticky; inset-block-start: var(--header-height); block-size: calc(100dvh - var(--header-height) - var(--dock-height)); }
   .faq-pin-stage .section-intro { padding-block-end: 20px; }
   .faq-pin-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: stretch; padding-block-end: 32px; }
-  .faq-topics { display: flex; flex-direction: column; gap: 8px; }
+  .faq-topics { display: flex; flex-direction: column; gap: var(--faq-gap, 8px); }
+  @media (max-height: 820px) { .faq-topics { --faq-row: 40px; --faq-gap: 6px; } .faq-topic { padding-block: 0; font-size: 15px; } }
   .faq-topic {
     display: flex; align-items: center; gap: 12px; min-block-size: 44px; padding: 8px 18px; text-align: start; cursor: pointer;
     color: var(--text); font: inherit; font-weight: 600; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -423,11 +424,11 @@
 /* FAQ motion: gliding pill, progress bar, blur-slide answer, number flip */
 @media (min-width: 960px) {
   .faq-topics { position: relative; }
-  .faq-topic { position: relative; z-index: 1; block-size: 48px; min-block-size: 48px; overflow: hidden; background: transparent; }
+  .faq-topic { position: relative; z-index: 1; block-size: var(--faq-row, 48px); min-block-size: var(--faq-row, 48px); overflow: hidden; background: transparent; }
   .faq-topic span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .faq-topic[aria-selected="true"] { background: transparent; border-color: transparent; color: #140b05; font-weight: 700; }
   .faq-topic[aria-selected="true"] b, .faq-topic[aria-selected="true"] span { color: #140b05; opacity: 1; text-shadow: none; }
-  .faq-pill { position: absolute; z-index: 0; inset-inline: 0; inset-block-start: 0; block-size: 48px; border-radius: 12px; background: #ff9a61; box-shadow: 0 8px 24px rgba(255, 154, 97, .25); transform: translateY(calc(var(--i, 0) * 56px)); transition: transform 560ms cubic-bezier(.65, 0, .35, 1); pointer-events: none; }
+  .faq-pill { position: absolute; z-index: 0; inset-inline: 0; inset-block-start: 0; block-size: var(--faq-row, 48px); border-radius: 12px; background: #ff9a61; box-shadow: 0 8px 24px rgba(255, 154, 97, .25); transform: translateY(calc(var(--i, 0) * (var(--faq-row, 48px) + var(--faq-gap, 8px)))); transition: transform 560ms cubic-bezier(.65, 0, .35, 1); pointer-events: none; }
   .faq-panel { overflow: hidden; }
   .faq-bar { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 5px; background: var(--border); }
   .faq-bar i { position: absolute; inset: 0; background: #ff9a61; transform-origin: top; transform: scaleY(var(--p, 0)); transition: transform 560ms cubic-bezier(.65, 0, .35, 1); }

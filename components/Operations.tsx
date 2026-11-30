@@ -289,6 +289,20 @@ function SubmissionFooter({ kind, status }: { kind: FormName; status: ReturnType
   );
 }
 
+function GenderField({ kind }: { kind: FormName }) {
+  const { lang } = useSite();
+  const ar = lang === "ar";
+  return (
+    <Field id={`${kind}-gender`} label={ar ? "النوع" : "Gender"}>
+      <select name="gender" id={`${kind}-gender`} defaultValue="" required>
+        <option value="" disabled>{ar ? "اختار" : "Select"}</option>
+        <option value="Male">{ar ? "ذكر" : "Male"}</option>
+        <option value="Female">{ar ? "أنثى" : "Female"}</option>
+      </select>
+    </Field>
+  );
+}
+
 function ContactForm() {
   const { t } = useSite();
   const form = useSubmission("contact");
@@ -296,6 +310,7 @@ function ContactForm() {
   return (
     <form className="ops-form" noValidate onSubmit={form.submit} aria-labelledby="message-heading">
       <Field id="contact-name" label={t("ops.name")} error={form.errors.name}><input {...form.input("name")} autoComplete="name" required maxLength={100} /></Field>
+      <GenderField kind="contact" />
       <Field id="contact-email" label={t("ops.email")} error={form.errors.email}><input {...form.input("email")} type="email" autoComplete="email" required maxLength={254} dir="ltr" /></Field>
       <Field id="contact-phone" label={t("ops.phone_optional")} error={form.errors.phone}><input {...form.input("phone")} type="tel" autoComplete="tel" maxLength={30} dir="ltr" /></Field>
       <Field id="contact-message" label={t("ops.message")} error={form.errors.message}><textarea {...form.input("message")} required maxLength={2000} rows={4} /></Field>
@@ -315,6 +330,7 @@ function TrialForm() {
   return (
     <form className="ops-form" noValidate onSubmit={form.submit} aria-labelledby="trial-heading">
       <Field id="trial-name" label={t("ops.name")} error={form.errors.name}><input {...form.input("name")} autoComplete="name" required maxLength={100} /></Field>
+      <GenderField kind="trial" />
       <Field id="trial-phone" label={t("ops.phone")} error={form.errors.phone}><input {...form.input("phone")} type="tel" autoComplete="tel" required maxLength={30} dir="ltr" /></Field>
       <Field id="trial-branch" label={t("ops.branch")} error={form.errors.branch}><select {...form.input("branch")} required value={branch} onChange={event => setBranch(event.target.value === "mandara" ? "mandara" : "smouha")}>
         {branches.data.map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}
