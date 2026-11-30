@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Info, Mail, MapPin } from "lucide-react";
 import { days as week, type Day, type ScheduleSlot, type SubmissionResult } from "@/lib/model";
+import { Dropdown } from "./Dropdown";
 import { useResource, useSite } from "@/components/site-context";
 import { ResourceState, SectionIntro } from "@/components/ui";
 
@@ -130,14 +131,28 @@ export function ClassesPage() {
           <>
             <fieldset className="panel ops-filters">
               <legend className="ops-filter-legend">{t("ops.filters")}</legend>
-              <label>{t("ops.branch")}<select value={branch} onChange={event => { setBranch(event.target.value === "mandara" ? "mandara" : "smouha"); setType("all"); }}>{branches.data.map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}</select></label>
-              <label>{t("ops.day")}<select value={day} onChange={event => setDay(event.target.value as Day | "all")}><option value="all">{t("ops.all_days")}</option>{week.map(value => <option key={value} value={value}>{t(`ops.${value}`)}</option>)}</select></label>
-              <label>{t("ops.type")}<select value={selectedType} onChange={event => setType(event.target.value)}><option value="all">{t("ops.all_classes")}</option>{branchClasses.map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}</select></label>
+              <Dropdown
+                id="ops-filter-branch"
+                label={t("ops.branch")}
+                value={branch}
+                onChange={next => { setBranch(next === "mandara" ? "mandara" : "smouha"); setType("all"); }}
+                options={branches.data.map(item => ({ value: item.id, label: pick(item.name) }))}
+              />
+              <Dropdown
+                id="ops-filter-type"
+                label={t("ops.type")}
+                value={selectedType}
+                onChange={setType}
+                options={[{ value: "all", label: t("ops.all_classes") }, ...branchClasses.map(item => ({ value: item.id, label: pick(item.name) }))]}
+              />
             </fieldset>
-            <div className="gx-daychips" role="group" aria-label={t("ops.day")}>
-              {(["all", ...week] as (Day | "all")[]).map(value => (
-                <button type="button" key={value} className={"gx-daychip" + (day === value ? " is-on" : "")} aria-pressed={day === value} onClick={() => setDay(value)}>{value === "all" ? t("ops.all_days") : t(`ops.${value}`)}</button>
-              ))}
+            <div className="ops-daybar">
+              <span className="ops-daybar-label" id="ops-day-label">{t("ops.day")}</span>
+              <div className="ops-daychips" role="group" aria-labelledby="ops-day-label">
+                {(["all", ...week] as (Day | "all")[]).map(value => (
+                  <button type="button" key={value} className={"ops-daychip" + (day === value ? " is-on" : "")} aria-pressed={day === value} onClick={() => setDay(value)}>{value === "all" ? t("ops.all_days") : t(`ops.${value}`)}</button>
+                ))}
+              </div>
             </div>
             <div className="ops-timetable" aria-live="polite">
               {days.length === 0 ? <p className="panel ops-empty">{t("ops.no_classes")}</p> : days.map(dayGroup => (
@@ -379,3 +394,4 @@ export function ContactPage() {
     </>
   );
 }
+
