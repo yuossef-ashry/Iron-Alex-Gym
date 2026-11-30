@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from 'react';
 import { Check, Dumbbell, Flame, Gift, Sparkles, UserPlus } from 'lucide-react';
+import { Dropdown } from './Dropdown';
 import { SectionIntro } from './ui';
 import { useResource, useSite } from './site-context';
 
@@ -84,6 +85,7 @@ export function JoinPage() {
   const [coach, setCoach] = useState('');
   const [pack, setPack] = useState('pt-8');
   const [slot, setSlot] = useState('evening');
+  const [gender, setGender] = useState('Male');
   const [status, setStatus] = useState<Status>('idle');
   const [invalid, setInvalid] = useState(false);
 
@@ -162,12 +164,38 @@ export function JoinPage() {
               <div className="gx-grid">
                 <label>{c.name}<input name="name" autoComplete="name" required /></label>
                 <label>{c.phone}<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required /></label>
-                <label>{lang === 'ar' ? 'النوع' : 'Gender'}<select name="gender" defaultValue="Male"><option value="Male">{lang === 'ar' ? 'ذكر' : 'Male'}</option><option value="Female">{lang === 'ar' ? 'أنثى' : 'Female'}</option></select></label>
+                <Dropdown
+                  id="join-gender"
+                  name="gender"
+                  label={lang === 'ar' ? 'النوع' : 'Gender'}
+                  value={gender}
+                  onChange={setGender}
+                  options={[{ value: 'Male', label: lang === 'ar' ? 'ذكر' : 'Male' }, { value: 'Female', label: lang === 'ar' ? 'أنثى' : 'Female' }]}
+                />
                 {kind === 'pt' && (
                   <>
-                    <label>{c.coach}<select value={coach || coaches[0]?.id || ''} onChange={e => setCoach(e.target.value)}>{coaches.map(t => <option key={t.id} value={t.id}>{pick(t.name)}</option>)}</select></label>
-                    <label>{c.pack}<select value={pack} onChange={e => setPack(e.target.value)}>{packs.map(a => <option key={a.id} value={a.id}>{pick(a.name)}</option>)}</select></label>
-                    <label>{c.slot}<select value={slot} onChange={e => setSlot(e.target.value)}>{(['morning', 'afternoon', 'evening'] as const).map(s => <option key={s} value={s}>{c.slots[s]}</option>)}</select></label>
+                    <Dropdown
+                      id="join-coach"
+                      label={c.coach}
+                      value={coach || coaches[0]?.id || ''}
+                      onChange={setCoach}
+                      placeholder={c.choose}
+                      options={coaches.map(t => ({ value: t.id, label: pick(t.name) }))}
+                    />
+                    <Dropdown
+                      id="join-pack"
+                      label={c.pack}
+                      value={pack}
+                      onChange={setPack}
+                      options={packs.map(a => ({ value: a.id, label: pick(a.name) }))}
+                    />
+                    <Dropdown
+                      id="join-slot"
+                      label={c.slot}
+                      value={slot}
+                      onChange={setSlot}
+                      options={(['morning', 'afternoon', 'evening'] as const).map(s => ({ value: s, label: c.slots[s] }))}
+                    />
                   </>
                 )}
                 {kind === 'friend' && (
@@ -228,7 +256,15 @@ export function CalculatorPage() {
             <label>{c.height}<input inputMode="numeric" value={v.height} onChange={e => setV({ ...v, height: e.target.value })} /></label>
             <label>{c.weight}<input inputMode="numeric" value={v.weight} onChange={e => setV({ ...v, weight: e.target.value })} /></label>
           </div>
-          <label className="gx-block">{c.activity}<select value={act} onChange={e => setAct(+e.target.value)}>{c.acts.map((a, i) => <option key={i} value={i}>{a}</option>)}</select></label>
+          <div className="gx-block">
+            <Dropdown
+              id="calc-activity"
+              label={c.activity}
+              value={String(act)}
+              onChange={next => setAct(Number(next))}
+              options={c.acts.map((a, i) => ({ value: String(i), label: a }))}
+            />
+          </div>
           <div className="gx-seg" role="group" aria-label={c.goal}>
             {(['cut', 'keep', 'bulk'] as const).map(g => <button key={g} type="button" aria-pressed={goal === g} onClick={() => setGoal(g)}>{c.goals[g]}</button>)}
           </div>
@@ -252,3 +288,4 @@ export function CalculatorPage() {
     </>
   );
 }
+
