@@ -119,3 +119,21 @@
 .gx-extras li small { color: var(--muted); }
 .gx-extras li b { color: #ffb280; white-space: nowrap; }
 .gx-extras p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Mobile fixes: full-width 2x2 stats, bolder FAQ list, tighter gaps, room for the floating button */
+@media (max-width: 959px) {
+  .hero-copy { align-items: stretch; }
+  .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; align-self: stretch; margin-block-start: 22px; }
+  .hero-stats li { min-width: 0; width: 100%; padding: 14px 10px; }
+  .hero-stats strong { font-size: 28px; }
+  #faq.site-section { padding-block-start: 32px; }
+  .faq-mobile .section-intro { padding-block-end: 16px; }
+  .iron-faq-list { gap: 12px; }
+  .iron-faq-list details { border-radius: 18px; background: linear-gradient(160deg, #262626, #191919); transition: border-color 300ms, box-shadow 300ms; }
+  .iron-faq-list details[open] { border-color: #ff9a61; box-shadow: 0 14px 34px -18px rgba(255,122,26,.7); background: linear-gradient(160deg, #35231a, #1b1512); }
+  .iron-faq-list summary { min-block-size: 68px; padding: 14px 16px; font-size: 17px; font-weight: 700; line-height: 1.5; }
+  .iron-faq-list summary svg { box-sizing: content-box; padding: 6px; border-radius: 50%; background: rgba(255,154,97,.14); }
+  .iron-faq-list details[open] summary svg { background: #ff9a61; color: #1d1008; }
+  .iron-faq-list p { padding: 0 16px 16px; font-size: 16px; line-height: 1.8; color: #e9e2dc; }
+  main { padding-block-end: 92px; }
+}
