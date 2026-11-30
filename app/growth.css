@@ -210,3 +210,5 @@
 .button--primary { box-shadow: 0 10px 30px -12px rgba(255,122,26,.7); }
 .button--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba(255,122,26,.85); }
 @media (prefers-reduced-motion: reduce) { .button, .ops-content :is(select, input, textarea) { transition: none; } }
+
+@media (max-width: 420px) { .gx-macros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gx-macros li { padding: 12px 8px; font-size: 13px; } .gx-result { padding: 20px 14px; } }
