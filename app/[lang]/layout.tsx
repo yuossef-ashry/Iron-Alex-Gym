@@ -6,6 +6,7 @@ import '../globals.css';
 import '../operations.css';
 import '../information.css';
 import '../growth.css';
+import '../gallery.css';
 import '../first-visit.css';
 import ScrollMotion from '../../components/ScrollMotion';
 import { isLanguage, languages } from '@/lib/navigation';
