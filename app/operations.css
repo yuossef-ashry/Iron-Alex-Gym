@@ -386,9 +386,9 @@
 .ops-daybar { display: grid; gap: 10px; margin: 4px 0 22px; }
 .ops-daybar-label { font-size: .9375rem; font-weight: 600; color: var(--muted); }
 
-.ops-daychips { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
+.ops-daychips { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 8px; }
 .ops-daychip {
-  min-block-size: 44px; padding: 0 10px; border-radius: 999px;
+  min-block-size: 44px; padding: 0 6px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
   font: inherit; font-size: .9375rem; font-weight: 700;
   transition: transform 250ms var(--ease), background 250ms, border-color 250ms, color 250ms;
@@ -407,3 +407,4 @@
   .ops-daychip { transition: none; }
   .ops-daychip:hover { transform: none; }
 }
+
