@@ -100,9 +100,17 @@
 .gx-plan[aria-pressed='true'] .gx-tag { animation: gx-badge 520ms cubic-bezier(.34, 1.56, .64, 1) both; }
 @media (prefers-reduced-motion: reduce) { .gx-tag, .gx-plan[aria-pressed='true'] .gx-tag { animation: none; } .gx-plan[aria-pressed='true'] { transform: none; } }
 
-/* Scroll motion (two ways: replays when scrolling back up) */
-[data-rx] { transition: opacity 650ms var(--ease), transform 650ms var(--ease), filter 650ms var(--ease); will-change: opacity, transform; }
-[data-rx="below"] { opacity: 0; transform: translateY(44px) scale(.97); filter: blur(5px); }
-[data-rx="above"] { opacity: 0; transform: translateY(-28px) scale(.985); filter: blur(4px); }
-:where([data-rx="in"]) { opacity: 1; transform: none; filter: none; transition-delay: var(--rx-d, 0ms); }
-@media (prefers-reduced-motion: reduce) { [data-rx] { transition: none; opacity: 1 !important; transform: none !important; filter: none !important; } }
+/* Scroll motion, same feel as the owner's portfolio (expo ease-out, 36px lift, 0.9-1s, stagger),
+   but two-way: blocks leave the other way and replay when you scroll back. */
+[data-rx] { transition: opacity 900ms ease var(--rx-leave, 0ms), transform 1000ms cubic-bezier(.16, 1, .3, 1) var(--rx-leave, 0ms), clip-path 1000ms cubic-bezier(.16, 1, .3, 1) var(--rx-leave, 0ms); will-change: opacity, transform; }
+[data-rx="below"] { opacity: 0; transform: translateY(36px); }
+[data-rx="above"] { opacity: 0; transform: translateY(-24px); }
+:where([data-rx="in"]) { opacity: 1; transform: none; transition-delay: var(--rx-d, 0ms); }
+h2[data-rx="below"], h2[data-rx="above"] { opacity: 1; clip-path: inset(0 0 110% 0); transform: translateY(60%); }
+h2[data-rx="above"] { clip-path: inset(110% 0 0 0); transform: translateY(-60%); }
+:where(h2[data-rx="in"]) { clip-path: inset(-12% -4% -12% -4%); }
+.location-link[data-rx="in"]:nth-child(odd), article[data-rx="in"]:nth-child(odd) { transform: rotate(-.7deg); }
+.location-link[data-rx="in"]:nth-child(even), article[data-rx="in"]:nth-child(even) { transform: rotate(.6deg) translateY(4px); }
+.location-link[data-rx="in"]:hover, article[data-rx="in"]:hover { transform: translateY(-5px) rotate(0); }
+@media (max-width: 520px) { .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero-stats li { min-width: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-rx] { transition: none; opacity: 1 !important; transform: none !important; clip-path: none !important; } }
