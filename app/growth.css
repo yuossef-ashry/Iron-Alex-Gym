@@ -179,3 +179,7 @@
 
 .iron-trainer-card .iron-trainer-heading { display: flex !important; flex-direction: column; align-items: flex-start; }
 .iron-trainer-card .iron-trainer-heading > div { min-inline-size: 0; }
+
+.gx-plan { box-shadow: 0 0 0 1px rgba(255,154,97,.12), 0 10px 40px -8px rgba(255,122,26,.28), 0 0 70px -20px rgba(255,122,26,.3); transition: transform 350ms cubic-bezier(.16,1,.3,1), box-shadow 350ms; }
+.gx-plan:hover { box-shadow: 0 0 0 1px rgba(255,154,97,.6), 0 18px 60px -6px rgba(255,122,26,.6), 0 0 110px -10px rgba(255,122,26,.55); }
+@media (prefers-reduced-motion: reduce) { .gx-plan { transition: none; } }
