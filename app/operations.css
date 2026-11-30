@@ -255,6 +255,10 @@
 .ops-contact-links a:hover { color: var(--text); text-decoration: underline; }
 
 .ops-forms { align-items: start; }
+.ops-contact-layout { display: grid; gap: 28px; align-items: start; }
+.ops-contact-info { display: grid; gap: 16px; min-inline-size: 0; }
+.ops-contact-info .ops-contact-links { margin: 0; grid-template-columns: minmax(0, 1fr); }
+
 .ops-form { margin-block-start: 24px; gap: 16px; }
 .ops-field label { min-inline-size: 0; }
 .ops-content [aria-invalid="true"] { border-color: #ff9a83; }
@@ -285,6 +289,7 @@
 @media (min-width: 60rem) {
   .ops-plans-layout { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
   .ops-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ops-contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
   .ops-contact-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -438,6 +443,5 @@
   .ops-daychip { transition: none; }
   .ops-daychip:hover { transform: none; }
 }
-
 
 
