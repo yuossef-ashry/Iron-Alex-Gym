@@ -152,7 +152,6 @@ export function JoinPage() {
                 <li key={a.id}><span>{pick(a.name)}{a.period && <small> · {pick(a.period)}</small>}</span><b><bdi>{a.price.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}</bdi> {c.egp}</b></li>
               ))}
             </ul>
-            <p>{pick(plans.data.note)}</p>
           </div>
         )}
 
