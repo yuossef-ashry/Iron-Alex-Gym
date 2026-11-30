@@ -181,3 +181,7 @@
 .gx-plan { box-shadow: 0 0 0 1px rgba(255,154,97,.12), 0 10px 40px -8px rgba(255,122,26,.28), 0 0 70px -20px rgba(255,122,26,.3); transition: transform 350ms cubic-bezier(.16,1,.3,1), box-shadow 350ms; }
 .gx-plan:hover { box-shadow: 0 0 0 1px rgba(255,154,97,.6), 0 18px 60px -6px rgba(255,122,26,.6), 0 0 110px -10px rgba(255,122,26,.55); }
 @media (prefers-reduced-motion: reduce) { .gx-plan { transition: none; } }
+
+.gx-grid label { min-width: 0; }
+.gx-grid input, .gx-grid select { width: 100%; min-width: 0; box-sizing: border-box; }
+@media (max-width: 480px) { .gx-grid--3 { gap: 8px; } .gx-grid--3 input { padding-inline: 10px; } }
