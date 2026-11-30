@@ -91,3 +91,11 @@
   .hero-reveal span { color: var(--accent); background: none; }
   .hero-photo img { transform: scale(1.04); }
 }
+
+/* Plan cards: spring badge pop-in and card resize (idea: number pop-in, badge spring, card resize) */
+.gx-tag { animation: gx-badge 620ms 250ms cubic-bezier(.34, 1.56, .64, 1) both; transform-origin: center; }
+@keyframes gx-badge { 0% { opacity: 0; transform: translateY(8px) scale(.4) rotate(-8deg); } 100% { opacity: 1; transform: none; } }
+.gx-plan { transition: transform 360ms cubic-bezier(.34, 1.56, .64, 1), border-color 200ms, box-shadow 300ms, padding 300ms; }
+.gx-plan[aria-pressed='true'] { transform: scale(1.035); padding-block: 24px; z-index: 1; }
+.gx-plan[aria-pressed='true'] .gx-tag { animation: gx-badge 520ms cubic-bezier(.34, 1.56, .64, 1) both; }
+@media (prefers-reduced-motion: reduce) { .gx-tag, .gx-plan[aria-pressed='true'] .gx-tag { animation: none; } .gx-plan[aria-pressed='true'] { transform: none; } }
