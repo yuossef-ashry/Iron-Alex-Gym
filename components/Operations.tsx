@@ -277,11 +277,16 @@ function useSubmission(kind: FormName) {
   }
 
   function input(name: string) {
-    const id = `${kind}-${name}`;
+    const id = `request-${name}`;
     return { name, id, "aria-invalid": Boolean(errors[name]), "aria-describedby": errors[name] ? `${id}-error` : undefined };
   }
 
-  return { status, errors, input, submit };
+  function clear() {
+    setStatus(null);
+    setErrors({});
+  }
+
+  return { status, errors, input, submit, clear };
 }
 
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
@@ -302,22 +307,22 @@ function SubmissionFooter({ kind, status }: { kind: FormName; status: ReturnType
 
   return (
     <>
-      <button type="submit" className="button button--primary ops-submit" disabled={status === "pending"}>{t(status === "pending" ? "ops.sending" : isTrial ? "ops.send_trial" : "ops.send_message")}</button>
+      <button type="submit" className="button button--primary ops-submit" disabled={status === "pending"}>{t(status === "pending" ? "ops.sending" : "ops.send_request")}</button>
       {status === "success" && <p className="ops-form-status" role="status"><CheckCircle2 size={20} aria-hidden />{t(isTrial ? "ops.trial_success" : "ops.message_success")}</p>}
       {status === "error" && <p className="ops-form-status ops-field-error" role="alert">{t("ops.submit_error")}</p>}
     </>
   );
 }
 
-function GenderField({ kind }: { kind: FormName }) {
+function GenderField() {
   const { lang } = useSite();
   const ar = lang === "ar";
   const [gender, setGender] = useState("");
 
   return (
-    <Field id={`${kind}-gender`} label={ar ? "النوع" : "Gender"}>
+    <Field id="request-gender" label={ar ? "النوع" : "Gender"}>
       <Dropdown
-        id={`${kind}-gender`}
+        id="request-gender"
         name="gender"
         value={gender}
         onChange={setGender}
@@ -328,29 +333,15 @@ function GenderField({ kind }: { kind: FormName }) {
   );
 }
 
-function ContactForm() {
-  const { t } = useSite();
-  const form = useSubmission("contact");
-
-  return (
-    <form className="ops-form" noValidate onSubmit={form.submit} aria-labelledby="message-heading">
-      <Field id="contact-name" label={t("ops.name")} error={form.errors.name}><input {...form.input("name")} autoComplete="name" required maxLength={100} /></Field>
-      <GenderField kind="contact" />
-      <Field id="contact-email" label={t("ops.email")} error={form.errors.email}><input {...form.input("email")} type="email" autoComplete="email" required maxLength={254} dir="ltr" /></Field>
-      <Field id="contact-phone" label={t("ops.phone_optional")} error={form.errors.phone}><input {...form.input("phone")} type="tel" autoComplete="tel" maxLength={30} dir="ltr" /></Field>
-      <Field id="contact-message" label={t("ops.message")} error={form.errors.message}><textarea {...form.input("message")} required maxLength={2000} rows={4} /></Field>
-      <SubmissionFooter kind="contact" status={form.status} />
-    </form>
-  );
-}
-
-function TrialForm() {
+function RequestForm() {
   const { t, pick, branch, setBranch } = useSite();
-  const form = useSubmission("trial");
+  const [purpose, setPurpose] = useState<FormName>("trial");
+  const form = useSubmission(purpose);
   const branches = useResource("branches");
   const classes = useResource("classes");
   const [preferred, setPreferred] = useState("");
   const lastBranch = useRef(branch);
+  const booking = purpose === "trial";
 
   useEffect(() => {
     if (lastBranch.current !== branch) {
@@ -363,37 +354,62 @@ function TrialForm() {
     if (form.status === "success") setPreferred("");
   }, [form.status]);
 
-  if (!branches.data || !classes.data) return <ResourceState error={branches.error || classes.error} retry={() => { branches.retry(); classes.retry(); }} />;
+  if (booking && (!branches.data || !classes.data)) {
+    return <ResourceState error={branches.error || classes.error} retry={() => { branches.retry(); classes.retry(); }} />;
+  }
 
   return (
-    <form className="ops-form" noValidate onSubmit={form.submit} aria-labelledby="trial-heading">
-      <Field id="trial-name" label={t("ops.name")} error={form.errors.name}><input {...form.input("name")} autoComplete="name" required maxLength={100} /></Field>
-      <GenderField kind="trial" />
-      <Field id="trial-phone" label={t("ops.phone")} error={form.errors.phone}><input {...form.input("phone")} type="tel" autoComplete="tel" required maxLength={30} dir="ltr" /></Field>
-      <Field id="trial-branch" label={t("ops.branch")} error={form.errors.branch}>
+    <form className="ops-form" noValidate onSubmit={form.submit} aria-labelledby="request-heading">
+      <Field id="request-purpose" label={t("ops.purpose")}>
         <Dropdown
-          id="trial-branch"
-          name="branch"
-          value={branch}
-          onChange={next => setBranch(next === "mandara" ? "mandara" : "smouha")}
-          options={branches.data.map(item => ({ value: item.id, label: pick(item.name) }))}
-          invalid={Boolean(form.errors.branch)}
-          describedBy={form.errors.branch ? "trial-branch-error" : undefined}
+          id="request-purpose"
+          name="purpose"
+          value={purpose}
+          onChange={next => { form.clear(); setPurpose(next === "contact" ? "contact" : "trial"); }}
+          options={[
+            { value: "trial", label: t("ops.purpose_trial") },
+            { value: "contact", label: t("ops.purpose_question") },
+          ]}
         />
       </Field>
-      <Field id="trial-preferredClass" label={t("ops.preferred_class")} error={form.errors.preferredClass}>
-        <Dropdown
-          id="trial-preferredClass"
-          name="preferredClass"
-          value={preferred}
-          onChange={setPreferred}
-          placeholder={t("ops.select_class")}
-          options={classes.data.filter(item => item.branchId === branch).map(item => ({ value: item.id, label: pick(item.name) }))}
-          invalid={Boolean(form.errors.preferredClass)}
-          describedBy={form.errors.preferredClass ? "trial-preferredClass-error" : undefined}
-        />
+      <Field id="request-name" label={t("ops.name")} error={form.errors.name}><input {...form.input("name")} autoComplete="name" required maxLength={100} /></Field>
+      <GenderField />
+      <Field id="request-phone" label={booking ? t("ops.phone") : t("ops.phone_optional")} error={form.errors.phone}>
+        <input {...form.input("phone")} type="tel" autoComplete="tel" required={booking} maxLength={30} dir="ltr" />
       </Field>
-      <SubmissionFooter kind="trial" status={form.status} />
+      {booking ? (
+        <>
+          <Field id="request-branch" label={t("ops.branch")} error={form.errors.branch}>
+            <Dropdown
+              id="request-branch"
+              name="branch"
+              value={branch}
+              onChange={next => setBranch(next === "mandara" ? "mandara" : "smouha")}
+              options={(branches.data ?? []).map(item => ({ value: item.id, label: pick(item.name) }))}
+              invalid={Boolean(form.errors.branch)}
+              describedBy={form.errors.branch ? "request-branch-error" : undefined}
+            />
+          </Field>
+          <Field id="request-preferredClass" label={t("ops.preferred_class")} error={form.errors.preferredClass}>
+            <Dropdown
+              id="request-preferredClass"
+              name="preferredClass"
+              value={preferred}
+              onChange={setPreferred}
+              placeholder={t("ops.select_class")}
+              options={(classes.data ?? []).filter(item => item.branchId === branch).map(item => ({ value: item.id, label: pick(item.name) }))}
+              invalid={Boolean(form.errors.preferredClass)}
+              describedBy={form.errors.preferredClass ? "request-preferredClass-error" : undefined}
+            />
+          </Field>
+        </>
+      ) : (
+        <>
+          <Field id="request-email" label={t("ops.email")} error={form.errors.email}><input {...form.input("email")} type="email" autoComplete="email" required maxLength={254} dir="ltr" /></Field>
+          <Field id="request-message" label={t("ops.message")} error={form.errors.message}><textarea {...form.input("message")} required maxLength={2000} rows={4} /></Field>
+        </>
+      )}
+      <SubmissionFooter kind={purpose} status={form.status} />
     </form>
   );
 }
@@ -404,29 +420,22 @@ export function ContactPage() {
   return (
     <>
       <SectionIntro id="contact-heading" eyebrow={t("ops.contact_kicker")} title={t("ops.contact_title")} description={t("ops.contact_description")} />
-      <div className="shell-width ops-content">
-        <ul className="ops-contact-links">
-          {branches.data?.map(item => (
-            <li key={item.id} className="panel"><MapPin size={22} aria-hidden /><div><strong>{pick(item.name)}</strong><a href={`tel:${item.phone.replace(/[^+\d]/g, "")}`}><bdi dir="ltr">{item.phone}</bdi></a></div></li>
-          ))}
-          <li className="panel"><Mail size={22} aria-hidden /><div><strong>{t("ops.email")}</strong><a href={`mailto:${gym.email}`}><bdi dir="ltr">{gym.email}</bdi></a></div></li>
-        </ul>
-        {!branches.data && <ResourceState error={branches.error} retry={branches.retry} />}
-        <div className="ops-forms">
-          <section className="panel ops-form-card" aria-labelledby="message-heading">
-            <h3 id="message-heading" className="ops-subtitle">{t("ops.message_title")}</h3>
-            <p>{t("ops.message_note")}</p>
-            <ContactForm />
-          </section>
-          <section className="panel ops-form-card" id="trial" aria-labelledby="trial-heading">
-            <h3 id="trial-heading" className="ops-subtitle">{t("ops.trial_title")}</h3>
-            <p>{t("ops.trial_note")}</p>
-            <TrialForm />
-          </section>
+      <div className="shell-width ops-content ops-contact-layout">
+        <div className="ops-contact-info">
+          <ul className="ops-contact-links">
+            {branches.data?.map(item => (
+              <li key={item.id} className="panel"><MapPin size={22} aria-hidden /><div><strong>{pick(item.name)}</strong><a href={`tel:${item.phone.replace(/[^+\d]/g, "")}`}><bdi dir="ltr">{item.phone}</bdi></a></div></li>
+            ))}
+            <li className="panel"><Mail size={22} aria-hidden /><div><strong>{t("ops.email")}</strong><a href={`mailto:${gym.email}`}><bdi dir="ltr">{gym.email}</bdi></a></div></li>
+          </ul>
+          {!branches.data && <ResourceState error={branches.error} retry={branches.retry} />}
         </div>
+        <section className="panel ops-form-card" id="trial" aria-labelledby="request-heading">
+          <h3 id="request-heading" className="ops-subtitle">{t("ops.form_title")}</h3>
+          <p>{t("ops.form_note")}</p>
+          <RequestForm />
+        </section>
       </div>
     </>
   );
 }
-
-
