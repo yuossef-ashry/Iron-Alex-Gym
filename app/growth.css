@@ -185,3 +185,10 @@
 .gx-grid label { min-width: 0; }
 .gx-grid input, .gx-grid select { width: 100%; min-width: 0; box-sizing: border-box; }
 @media (max-width: 480px) { .gx-grid--3 { gap: 8px; } .gx-grid--3 input { padding-inline: 10px; } }
+
+/* One card system for the whole site: radius 20, warm gradient, orange hairline, same glow on hover */
+.panel, .iron-branch-card, .location-link, .review-card, .gx-form, .iron-faq-contact { border-radius: 20px; border-color: rgba(255,154,97,.2); background: linear-gradient(160deg, #262220, #181615); }
+.iron-branch-card, .location-link, .review-card, .home-offers, .home-timetable { transition: transform 350ms cubic-bezier(.16,1,.3,1), box-shadow 350ms, border-color 350ms; box-shadow: 0 0 0 1px rgba(255,154,97,.08), 0 10px 40px -10px rgba(255,122,26,.22); }
+.iron-branch-card:hover, .location-link:hover, .review-card:hover, .home-offers:hover, .home-timetable:hover { transform: translateY(-5px); border-color: #ff9a61; box-shadow: 0 0 0 1px rgba(255,154,97,.5), 0 18px 56px -8px rgba(255,122,26,.5), 0 0 90px -12px rgba(255,122,26,.45); }
+.iron-branch-card h3, .location-link strong, .home-card-title { font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .iron-branch-card, .location-link, .review-card, .home-offers, .home-timetable { transition: none; } }
