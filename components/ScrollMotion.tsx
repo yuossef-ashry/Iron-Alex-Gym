@@ -17,7 +17,7 @@ export default function ScrollMotion() {
         if (entry.isIntersecting) el.dataset.rx = "in";
         else el.dataset.rx = entry.boundingClientRect.top > window.innerHeight / 2 ? "below" : "above";
       }
-    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
 
     const scan = () => {
       const main = document.querySelector("main");
@@ -33,7 +33,7 @@ export default function ScrollMotion() {
         found.forEach(el => {
           seen.add(el);
           const siblings = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
-          el.style.setProperty("--rx-d", `${Math.min(siblings, 6) * 70}ms`);
+          el.style.setProperty("--rx-d", `${Math.min(siblings, 5) * 90}ms`);
           const top = el.getBoundingClientRect().top;
           el.dataset.rx = top < window.innerHeight ? "in" : "below";
           io.observe(el);
