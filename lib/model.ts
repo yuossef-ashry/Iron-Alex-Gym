@@ -29,6 +29,7 @@ export type Branch = {
   features: Localized[];
   notes: Localized[];
   mapsUrl: string;
+  mapQuery?: Localized;
 };
 
 export type Plan = {
@@ -132,3 +133,4 @@ export type SubmissionError = {
   fields?: Record<string, FieldError>;
 };
 export type SubmissionResult = { ok: true } | SubmissionError;
+
