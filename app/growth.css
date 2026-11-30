@@ -176,3 +176,6 @@
 .ops-class-card { transition: transform 350ms cubic-bezier(.16,1,.3,1), box-shadow 350ms; border-radius: 20px; }
 @media (hover: none) { .iron-trainer-card:active, .ops-class-card:active { box-shadow: 0 18px 60px -6px rgba(255,122,26,.65); } }
 @media (prefers-reduced-motion: reduce) { .iron-trainer-card, .ops-class-card, .ops-timetable .ops-day li { transition: none; } }
+
+.iron-trainer-card .iron-trainer-heading { display: flex !important; flex-direction: column; align-items: flex-start; }
+.iron-trainer-card .iron-trainer-heading > div { min-inline-size: 0; }
