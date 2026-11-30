@@ -192,3 +192,7 @@
 .iron-branch-card:hover, .location-link:hover, .review-card:hover, .home-offers:hover, .home-timetable:hover { transform: translateY(-5px); border-color: #ff9a61; box-shadow: 0 0 0 1px rgba(255,154,97,.5), 0 18px 56px -8px rgba(255,122,26,.5), 0 0 90px -12px rgba(255,122,26,.45); }
 .iron-branch-card h3, .location-link strong, .home-card-title { font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .iron-branch-card, .location-link, .review-card, .home-offers, .home-timetable { transition: none; } }
+
+.ops-timetable .ops-day ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+@media (min-width: 960px) { .ops-timetable .ops-day:not(:only-child) ul, .ops-timetable .ops-day ul { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+.ops-timetable .ops-day li { align-content: start; }
