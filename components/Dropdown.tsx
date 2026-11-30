@@ -5,27 +5,32 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 
 export type DropdownOption = { value: string; label: string };
 
-export function Dropdown({ label, value, options, onChange, id }: {
-  label: string;
+export function Dropdown({ label, value, options, onChange, id, name, placeholder, invalid, describedBy }: {
+  label?: string;
   value: string;
   options: DropdownOption[];
   onChange: (value: string) => void;
   id?: string;
+  name?: string;
+  placeholder?: string;
+  invalid?: boolean;
+  describedBy?: string;
 }) {
   const autoId = useId();
   const baseId = id ?? autoId;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [up, setUp] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  const selectedIndex = Math.max(0, options.findIndex(option => option.value === value));
-  const current = options[selectedIndex];
+  const selectedIndex = options.findIndex(option => option.value === value);
+  const current = selectedIndex >= 0 ? options[selectedIndex] : undefined;
 
   useEffect(() => {
     if (!open) return;
-    setActive(selectedIndex);
+    setActive(selectedIndex >= 0 ? selectedIndex : 0);
     const onPointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
@@ -35,6 +40,13 @@ export function Dropdown({ label, value, options, onChange, id }: {
 
   useEffect(() => {
     if (!open) return;
+    const trigger = triggerRef.current;
+    if (trigger) {
+      const rect = trigger.getBoundingClientRect();
+      const room = Math.min(window.innerHeight * 0.56, 340) + 24;
+      const below = window.innerHeight - rect.bottom;
+      setUp(below < room && rect.top > below);
+    }
     const items = listRef.current?.querySelectorAll<HTMLElement>('[role="option"]');
     items?.[active]?.scrollIntoView({ block: 'nearest' });
   }, [open, active]);
@@ -84,8 +96,12 @@ export function Dropdown({ label, value, options, onChange, id }: {
   }
 
   return (
-    <div className={'ops-select' + (open ? ' is-open' : '')} ref={rootRef} onKeyDown={onKeyDown}>
-      <span className="ops-select-label" id={`${baseId}-label`}>{label}</span>
+    <div
+      className={'ops-select' + (open ? ' is-open' : '') + (up ? ' is-up' : '') + (invalid ? ' is-invalid' : '')}
+      ref={rootRef}
+      onKeyDown={onKeyDown}
+    >
+      {label && <span className="ops-select-label" id={`${baseId}-label`}>{label}</span>}
       <button
         type="button"
         className="ops-select-trigger"
@@ -93,14 +109,17 @@ export function Dropdown({ label, value, options, onChange, id }: {
         ref={triggerRef}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-labelledby={`${baseId}-label ${baseId}`}
+        aria-labelledby={label ? `${baseId}-label ${baseId}` : undefined}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
         onClick={() => setOpen(state => !state)}
       >
-        <span className="ops-select-value">{current?.label}</span>
+        <span className={'ops-select-value' + (current ? '' : ' is-placeholder')}>{current?.label ?? placeholder ?? ''}</span>
         <ChevronDown className="ops-select-chevron" size={18} aria-hidden="true" />
       </button>
+      {name && <input type="hidden" name={name} value={value} />}
       {open && (
-        <ul className="ops-select-panel" role="listbox" ref={listRef} aria-labelledby={`${baseId}-label`}>
+        <ul className="ops-select-panel" role="listbox" ref={listRef} aria-labelledby={label ? `${baseId}-label` : undefined}>
           {options.map((option, index) => (
             <li
               key={option.value}
