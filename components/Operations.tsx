@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Info, Mail, MapPin } from "lucide-react";
 import { days as week, type Day, type ScheduleSlot, type SubmissionResult } from "@/lib/model";
+import { Dropdown } from "./Dropdown";
 import { useResource, useSite } from "@/components/site-context";
 import { ResourceState, SectionIntro } from "@/components/ui";
 
@@ -130,14 +131,28 @@ export function ClassesPage() {
           <>
             <fieldset className="panel ops-filters">
               <legend className="ops-filter-legend">{t("ops.filters")}</legend>
-              <label>{t("ops.branch")}<select value={branch} onChange={event => { setBranch(event.target.value === "mandara" ? "mandara" : "smouha"); setType("all"); }}>{branches.data.map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}</select></label>
-              <label>{t("ops.day")}<select value={day} onChange={event => setDay(event.target.value as Day | "all")}><option value="all">{t("ops.all_days")}</option>{week.map(value => <option key={value} value={value}>{t(`ops.${value}`)}</option>)}</select></label>
-              <label>{t("ops.type")}<select value={selectedType} onChange={event => setType(event.target.value)}><option value="all">{t("ops.all_classes")}</option>{branchClasses.map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}</select></label>
+              <Dropdown
+                id="ops-filter-branch"
+                label={t("ops.branch")}
+                value={branch}
+                onChange={next => { setBranch(next === "mandara" ? "mandara" : "smouha"); setType("all"); }}
+                options={branches.data.map(item => ({ value: item.id, label: pick(item.name) }))}
+              />
+              <Dropdown
+                id="ops-filter-type"
+                label={t("ops.type")}
+                value={selectedType}
+                onChange={setType}
+                options={[{ value: "all", label: t("ops.all_classes") }, ...branchClasses.map(item => ({ value: item.id, label: pick(item.name) }))]}
+              />
             </fieldset>
-            <div className="gx-daychips" role="group" aria-label={t("ops.day")}>
-              {(["all", ...week] as (Day | "all")[]).map(value => (
-                <button type="button" key={value} className={"gx-daychip" + (day === value ? " is-on" : "")} aria-pressed={day === value} onClick={() => setDay(value)}>{value === "all" ? t("ops.all_days") : t(`ops.${value}`)}</button>
-              ))}
+            <div className="ops-daybar">
+              <span className="ops-daybar-label" id="ops-day-label">{t("ops.day")}</span>
+              <div className="ops-daychips" role="group" aria-labelledby="ops-day-label">
+                {(["all", ...week] as (Day | "all")[]).map(value => (
+                  <button type="button" key={value} className={"ops-daychip" + (day === value ? " is-on" : "")} aria-pressed={day === value} onClick={() => setDay(value)}>{value === "all" ? t("ops.all_days") : t(`ops.${value}`)}</button>
+                ))}
+              </div>
             </div>
             <div className="ops-timetable" aria-live="polite">
               {days.length === 0 ? <p className="panel ops-empty">{t("ops.no_classes")}</p> : days.map(dayGroup => (
@@ -297,13 +312,18 @@ function SubmissionFooter({ kind, status }: { kind: FormName; status: ReturnType
 function GenderField({ kind }: { kind: FormName }) {
   const { lang } = useSite();
   const ar = lang === "ar";
+  const [gender, setGender] = useState("");
+
   return (
     <Field id={`${kind}-gender`} label={ar ? "النوع" : "Gender"}>
-      <select name="gender" id={`${kind}-gender`} defaultValue="" required>
-        <option value="" disabled>{ar ? "اختار" : "Select"}</option>
-        <option value="Male">{ar ? "ذكر" : "Male"}</option>
-        <option value="Female">{ar ? "أنثى" : "Female"}</option>
-      </select>
+      <Dropdown
+        id={`${kind}-gender`}
+        name="gender"
+        value={gender}
+        onChange={setGender}
+        placeholder={ar ? "اختار" : "Select"}
+        options={[{ value: "Male", label: ar ? "ذكر" : "Male" }, { value: "Female", label: ar ? "أنثى" : "Female" }]}
+      />
     </Field>
   );
 }
@@ -329,6 +349,19 @@ function TrialForm() {
   const form = useSubmission("trial");
   const branches = useResource("branches");
   const classes = useResource("classes");
+  const [preferred, setPreferred] = useState("");
+  const lastBranch = useRef(branch);
+
+  useEffect(() => {
+    if (lastBranch.current !== branch) {
+      lastBranch.current = branch;
+      setPreferred("");
+    }
+  }, [branch]);
+
+  useEffect(() => {
+    if (form.status === "success") setPreferred("");
+  }, [form.status]);
 
   if (!branches.data || !classes.data) return <ResourceState error={branches.error || classes.error} retry={() => { branches.retry(); classes.retry(); }} />;
 
@@ -337,13 +370,29 @@ function TrialForm() {
       <Field id="trial-name" label={t("ops.name")} error={form.errors.name}><input {...form.input("name")} autoComplete="name" required maxLength={100} /></Field>
       <GenderField kind="trial" />
       <Field id="trial-phone" label={t("ops.phone")} error={form.errors.phone}><input {...form.input("phone")} type="tel" autoComplete="tel" required maxLength={30} dir="ltr" /></Field>
-      <Field id="trial-branch" label={t("ops.branch")} error={form.errors.branch}><select {...form.input("branch")} required value={branch} onChange={event => setBranch(event.target.value === "mandara" ? "mandara" : "smouha")}>
-        {branches.data.map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}
-      </select></Field>
-      <Field id="trial-preferredClass" label={t("ops.preferred_class")} error={form.errors.preferredClass}><select {...form.input("preferredClass")} key={branch} required defaultValue="">
-        <option key="placeholder" value="" disabled>{t("ops.select_class")}</option>
-        {classes.data.filter(item => item.branchId === branch).map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}
-      </select></Field>
+      <Field id="trial-branch" label={t("ops.branch")} error={form.errors.branch}>
+        <Dropdown
+          id="trial-branch"
+          name="branch"
+          value={branch}
+          onChange={next => setBranch(next === "mandara" ? "mandara" : "smouha")}
+          options={branches.data.map(item => ({ value: item.id, label: pick(item.name) }))}
+          invalid={Boolean(form.errors.branch)}
+          describedBy={form.errors.branch ? "trial-branch-error" : undefined}
+        />
+      </Field>
+      <Field id="trial-preferredClass" label={t("ops.preferred_class")} error={form.errors.preferredClass}>
+        <Dropdown
+          id="trial-preferredClass"
+          name="preferredClass"
+          value={preferred}
+          onChange={setPreferred}
+          placeholder={t("ops.select_class")}
+          options={classes.data.filter(item => item.branchId === branch).map(item => ({ value: item.id, label: pick(item.name) }))}
+          invalid={Boolean(form.errors.preferredClass)}
+          describedBy={form.errors.preferredClass ? "trial-preferredClass-error" : undefined}
+        />
+      </Field>
       <SubmissionFooter kind="trial" status={form.status} />
     </form>
   );
@@ -379,3 +428,5 @@ export function ContactPage() {
     </>
   );
 }
+
+

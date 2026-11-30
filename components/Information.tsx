@@ -113,7 +113,7 @@ export function BranchesPage() {
                 <figure className="iron-branch-map">
                   <iframe
                     title={`${pick(branch.name)} · ${pick(branch.address)}`}
-                    src={`https://maps.google.com/maps?q=${encodeURIComponent(`${pick(branch.address)}, Egypt`)}&z=15&hl=${lang}&output=embed`}
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(`${pick(branch.mapQuery ?? branch.address)}, Egypt`)}&z=${branch.mapQuery ? 14 : 15}&hl=${lang}&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
@@ -341,3 +341,4 @@ export function FirstVisitPage() {
     </>
   );
 }
+
