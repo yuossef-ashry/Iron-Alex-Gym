@@ -115,7 +115,11 @@
           "en": "There’s no sauna or steam room at this branch."
         }
       ],
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=417%20Gamal%20Abd%20El%20Nasser%20St%2C%20Mandara%2C%20Alexandria%2C%20Egypt"
+      "mapQuery": {
+        "ar": "المندرة بحري، الإسكندرية",
+        "en": "Mandara Bahary, Alexandria"
+      },
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mandara%20Bahary%2C%20Alexandria%2C%20Egypt"
     }
   ],
   "plans": {
@@ -1023,3 +1027,4 @@
     }
   ]
 }
+
