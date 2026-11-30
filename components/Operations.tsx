@@ -134,6 +134,11 @@ export function ClassesPage() {
               <label>{t("ops.day")}<select value={day} onChange={event => setDay(event.target.value as Day | "all")}><option value="all">{t("ops.all_days")}</option>{week.map(value => <option key={value} value={value}>{t(`ops.${value}`)}</option>)}</select></label>
               <label>{t("ops.type")}<select value={selectedType} onChange={event => setType(event.target.value)}><option value="all">{t("ops.all_classes")}</option>{branchClasses.map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}</select></label>
             </fieldset>
+            <div className="gx-daychips" role="group" aria-label={t("ops.day")}>
+              {(["all", ...week] as (Day | "all")[]).map(value => (
+                <button type="button" key={value} className={"gx-daychip" + (day === value ? " is-on" : "")} aria-pressed={day === value} onClick={() => setDay(value)}>{value === "all" ? t("ops.all_days") : t(`ops.${value}`)}</button>
+              ))}
+            </div>
             <div className="ops-timetable" aria-live="polite">
               {days.length === 0 ? <p className="panel ops-empty">{t("ops.no_classes")}</p> : days.map(dayGroup => (
                 <section className="panel ops-day" key={dayGroup.day} aria-labelledby={`day-${dayGroup.day}`}>
