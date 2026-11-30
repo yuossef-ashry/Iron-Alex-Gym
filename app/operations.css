@@ -386,11 +386,11 @@
 .ops-daybar { display: grid; gap: 10px; margin: 4px 0 22px; }
 .ops-daybar-label { font-size: .9375rem; font-weight: 600; color: var(--muted); }
 
-.ops-daychips { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 8px; }
+.ops-daychips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .ops-daychip {
-  min-block-size: 44px; padding: 0 6px; border-radius: 999px;
+  min-block-size: 44px; padding: 0 4px; border-radius: 999px; white-space: nowrap;
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  font: inherit; font-size: .9375rem; font-weight: 700;
+  font: inherit; font-size: clamp(11px, 3.3vw, 15px); font-weight: 700;
   transition: transform 250ms var(--ease), background 250ms, border-color 250ms, color 250ms;
 }
 .ops-daychip:hover { transform: translateY(-2px); border-color: var(--accent); }
@@ -398,7 +398,16 @@
 
 @media (min-width: 40rem) {
   .ops-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ops-daychips { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+}
+
+@media (min-width: 48rem) {
+  .ops-daychips { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .ops-daychip { font-size: 13px; padding: 0 6px; }
+}
+
+@media (min-width: 75rem) {
+  .ops-daychips { gap: 10px; }
+  .ops-daychip { font-size: .9375rem; padding: 0 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -407,4 +416,5 @@
   .ops-daychip { transition: none; }
   .ops-daychip:hover { transform: none; }
 }
+
 
