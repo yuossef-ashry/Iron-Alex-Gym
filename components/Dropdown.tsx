@@ -43,9 +43,12 @@ export function Dropdown({ label, value, options, onChange, id, name, placeholde
     const trigger = triggerRef.current;
     if (trigger) {
       const rect = trigger.getBoundingClientRect();
+      const host = trigger.closest('form, .ops-form-card, .gx-form');
+      const limit = host ? Math.min(window.innerHeight, host.getBoundingClientRect().bottom) : window.innerHeight;
       const room = Math.min(window.innerHeight * 0.56, 340) + 24;
-      const below = window.innerHeight - rect.bottom;
-      setUp(below < room && rect.top > below);
+      const below = limit - rect.bottom;
+      const above = rect.top;
+      setUp(below < room && above > below);
     }
     const items = listRef.current?.querySelectorAll<HTMLElement>('[role="option"]');
     items?.[active]?.scrollIntoView({ block: 'nearest' });
