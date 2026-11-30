@@ -40,6 +40,7 @@
   "ops.trial_title": {"ar":"احجز أول حصة مجانًا","en":"Book your first class free"},
   "ops.trial_note": {"ar":"اختار الفرع والحصة. هنتصل بيك نأكد الميعاد.","en":"Pick a branch and a class. We’ll call to confirm the time."},
   "ops.form_title": {"ar":"ابعتلنا طلبك","en":"Send us a request"},
+  "ops.contact_details_title": {"ar":"بيانات الفروع","en":"Branch details"},
   "ops.form_note": {"ar":"اختار نوع الطلب واكمل بياناتك، وهنرجعلك في أقرب وقت.","en":"Choose what you need, fill in your details, and we’ll get back to you."},
   "ops.name": {"ar":"الاسم","en":"Name"},
   "ops.email": {"ar":"البريد الإلكتروني","en":"Email"},
