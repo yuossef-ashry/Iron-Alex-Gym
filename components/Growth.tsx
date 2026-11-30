@@ -10,7 +10,7 @@ type Status = 'idle' | 'sending' | 'done' | 'error';
 
 const text = {
   ar: {
-    joinKicker: 'انضم دلوقتي', joinTitle: 'اشترك في دقيقة', joinDesc: 'اختار الفرع والاشتراك، سيب رقمك، وفريق الاستقبال هيكلمك يكمل معاك.',
+    joinKicker: 'الاشتراكات والأسعار', joinTitle: 'اختار اشتراكك وابدأ النهاردة', joinDesc: 'اختار الفرع والاشتراك، شوف السعر بوضوح، وسيب رقمك. الاستقبال هيكلمك يكمل معاك.', extras: 'إضافات تقدر تضيفها',
     tabs: { join: 'اشتراك', pt: 'تمرين شخصي', friend: 'اشترك مع صاحبك' },
     perMonth: 'في الشهر', month: 'شهر', save: 'وفّر', best: 'الأوفر', popular: 'الأشهر', day: 'يوم واحد', egp: 'ج.م',
     name: 'الاسم', phone: 'رقم الموبايل', coach: 'المدرب', pack: 'الباقة', slot: 'الوقت المناسب',
@@ -28,7 +28,7 @@ const text = {
     facKicker: 'جوه النادي', facTitle: 'إيه اللي هتلاقيه عندنا',
   },
   en: {
-    joinKicker: 'Join now', joinTitle: 'Join in one minute', joinDesc: 'Pick a branch and a plan, leave your number, and reception will call you to finish.',
+    joinKicker: 'Plans and prices', joinTitle: 'Pick your plan and start today', joinDesc: 'Pick a branch and a plan, see the price clearly, then leave your number. Reception will call you to finish.', extras: 'Add-ons',
     tabs: { join: 'Membership', pt: 'Personal training', friend: 'Bring a friend' },
     perMonth: 'per month', month: 'mo', save: 'Save', best: 'Best value', popular: 'Popular', day: 'Single day', egp: 'EGP',
     name: 'Name', phone: 'Mobile number', coach: 'Coach', pack: 'Package', slot: 'Preferred time',
@@ -110,7 +110,7 @@ export function JoinPage() {
 
   return (
     <>
-      <SectionIntro id="join-heading" eyebrow={c.joinKicker} title={c.joinTitle} description={c.joinDesc} />
+      <SectionIntro id="plans-heading" eyebrow={c.joinKicker} title={c.joinTitle} description={c.joinDesc} />
       <div className="shell-width gx-wrap">
         <div className="gx-branches" role="group">
           {branches.data?.map(b => <button key={b.id} type="button" aria-pressed={branch === b.id} onClick={() => setBranch(b.id)}>{pick(b.name)}</button>)}
@@ -141,6 +141,18 @@ export function JoinPage() {
                 </button>
               );
             })}
+          </div>
+        )}
+
+        {kind === 'join' && plans.data && (
+          <div className="gx-extras">
+            <strong>{c.extras}</strong>
+            <ul>
+              {plans.data.addOns.filter(a => !a.branchId || a.branchId === branch).map(a => (
+                <li key={a.id}><span>{pick(a.name)}{a.period && <small> · {pick(a.period)}</small>}</span><b><bdi>{a.price.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}</bdi> {c.egp}</b></li>
+              ))}
+            </ul>
+            <p>{pick(plans.data.note)}</p>
           </div>
         )}
 
