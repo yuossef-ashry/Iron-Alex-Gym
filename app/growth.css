@@ -214,5 +214,3 @@
 @media (max-width: 420px) { .gx-macros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gx-macros li { padding: 12px 8px; font-size: 13px; } .gx-result { padding: 20px 14px; } }
 
 @media (max-height: 480px) { .whatsapp-action { width: 48px; height: 48px; padding: 0; } .whatsapp-action > span { display: none; } }
-
-@media (min-width: 700px) and (max-width: 959px) { .home-hero { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 30px; padding-block: 44px 40px; } .home-hero h1 { font-size: clamp(34px, 5vw, 46px); } }
