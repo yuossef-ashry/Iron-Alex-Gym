@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Info, Mail, MapPin } from "lucide-react";
 import { days as week, type Day, type ScheduleSlot, type SubmissionResult } from "@/lib/model";
 import { Dropdown } from "./Dropdown";
@@ -312,13 +312,18 @@ function SubmissionFooter({ kind, status }: { kind: FormName; status: ReturnType
 function GenderField({ kind }: { kind: FormName }) {
   const { lang } = useSite();
   const ar = lang === "ar";
+  const [gender, setGender] = useState("");
+
   return (
     <Field id={`${kind}-gender`} label={ar ? "النوع" : "Gender"}>
-      <select name="gender" id={`${kind}-gender`} defaultValue="" required>
-        <option value="" disabled>{ar ? "اختار" : "Select"}</option>
-        <option value="Male">{ar ? "ذكر" : "Male"}</option>
-        <option value="Female">{ar ? "أنثى" : "Female"}</option>
-      </select>
+      <Dropdown
+        id={`${kind}-gender`}
+        name="gender"
+        value={gender}
+        onChange={setGender}
+        placeholder={ar ? "اختار" : "Select"}
+        options={[{ value: "Male", label: ar ? "ذكر" : "Male" }, { value: "Female", label: ar ? "أنثى" : "Female" }]}
+      />
     </Field>
   );
 }
@@ -344,6 +349,19 @@ function TrialForm() {
   const form = useSubmission("trial");
   const branches = useResource("branches");
   const classes = useResource("classes");
+  const [preferred, setPreferred] = useState("");
+  const lastBranch = useRef(branch);
+
+  useEffect(() => {
+    if (lastBranch.current !== branch) {
+      lastBranch.current = branch;
+      setPreferred("");
+    }
+  }, [branch]);
+
+  useEffect(() => {
+    if (form.status === "success") setPreferred("");
+  }, [form.status]);
 
   if (!branches.data || !classes.data) return <ResourceState error={branches.error || classes.error} retry={() => { branches.retry(); classes.retry(); }} />;
 
@@ -352,13 +370,29 @@ function TrialForm() {
       <Field id="trial-name" label={t("ops.name")} error={form.errors.name}><input {...form.input("name")} autoComplete="name" required maxLength={100} /></Field>
       <GenderField kind="trial" />
       <Field id="trial-phone" label={t("ops.phone")} error={form.errors.phone}><input {...form.input("phone")} type="tel" autoComplete="tel" required maxLength={30} dir="ltr" /></Field>
-      <Field id="trial-branch" label={t("ops.branch")} error={form.errors.branch}><select {...form.input("branch")} required value={branch} onChange={event => setBranch(event.target.value === "mandara" ? "mandara" : "smouha")}>
-        {branches.data.map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}
-      </select></Field>
-      <Field id="trial-preferredClass" label={t("ops.preferred_class")} error={form.errors.preferredClass}><select {...form.input("preferredClass")} key={branch} required defaultValue="">
-        <option key="placeholder" value="" disabled>{t("ops.select_class")}</option>
-        {classes.data.filter(item => item.branchId === branch).map(item => <option key={item.id} value={item.id}>{pick(item.name)}</option>)}
-      </select></Field>
+      <Field id="trial-branch" label={t("ops.branch")} error={form.errors.branch}>
+        <Dropdown
+          id="trial-branch"
+          name="branch"
+          value={branch}
+          onChange={next => setBranch(next === "mandara" ? "mandara" : "smouha")}
+          options={branches.data.map(item => ({ value: item.id, label: pick(item.name) }))}
+          invalid={Boolean(form.errors.branch)}
+          describedBy={form.errors.branch ? "trial-branch-error" : undefined}
+        />
+      </Field>
+      <Field id="trial-preferredClass" label={t("ops.preferred_class")} error={form.errors.preferredClass}>
+        <Dropdown
+          id="trial-preferredClass"
+          name="preferredClass"
+          value={preferred}
+          onChange={setPreferred}
+          placeholder={t("ops.select_class")}
+          options={classes.data.filter(item => item.branchId === branch).map(item => ({ value: item.id, label: pick(item.name) }))}
+          invalid={Boolean(form.errors.preferredClass)}
+          describedBy={form.errors.preferredClass ? "trial-preferredClass-error" : undefined}
+        />
+      </Field>
       <SubmissionFooter kind="trial" status={form.status} />
     </form>
   );
@@ -394,4 +428,5 @@ export function ContactPage() {
     </>
   );
 }
+
 
