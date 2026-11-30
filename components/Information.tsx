@@ -60,7 +60,7 @@ export function TrainersPage() {
 }
 
 export function BranchesPage() {
-  const { pick, t, setBranch, href } = useSite();
+  const { lang, pick, t, setBranch, href, gym } = useSite();
   const branches = useResource("branches");
 
   return (
@@ -110,6 +110,14 @@ export function BranchesPage() {
                     </div>
                   )}
                 </div>
+                <figure className="iron-branch-map">
+                  <iframe
+                    title={`${pick(branch.name)} · ${pick(branch.address)}`}
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(`${pick(branch.address)}, Egypt`)}&z=15&hl=${lang}&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </figure>
                 <div className="iron-branch-actions">
                   <a className="button button--primary" href={branch.mapsUrl} target="_blank" rel="noreferrer">
                     {t("info.branches.map")} <ArrowUpRight className="iron-info-direction" size={18} aria-hidden="true" />
@@ -270,6 +278,64 @@ export function FaqPage() {
               <a href={href("contact")} className="button button--primary">{t("info.faq.contact")}</a>
             </aside>
           </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+const firstVisit = {
+  ar: {
+    eyebrow: "أول زيارة",
+    title: "أول مرة في الجيم؟ الخطوات بسيطة",
+    description: "من أول رسالة لحد أول تمرين، كل خطوة واضحة.",
+    steps: [
+      { title: "ابعت رقمك أو كلمنا", body: "من فورم الحصة المجانية أو من واتساب، والاستقبال يرد عليك ويحدد معاك الميعاد." },
+      { title: "تعال في الوقت اللي يناسبك", body: "الفرع فاتح يوميًا من ٦ الصبح لحد ١٢:٣٠ بعد نص الليل." },
+      { title: "أول حصة مجانًا", body: "هنسجلك أول حصة على حسابنا، ونوريك الأجهزة والحصص والكابتن بتاعك." },
+      { title: "هات معاك إيه", body: "كوتشي نضيف وفوطة وماية. واسأل الاستقبال عن اللوكر والدش في فرعك." },
+    ],
+    cta: "احجز حصتك المجانية",
+    call: "كلم الفرع",
+  },
+  en: {
+    eyebrow: "First visit",
+    title: "First time at a gym? It is simple",
+    description: "From the first message to your first workout, every step is clear.",
+    steps: [
+      { title: "Send your number or call us", body: "Use the free class form or WhatsApp, and reception will reply and set a time with you." },
+      { title: "Come at a time that suits you", body: "The branch is open daily from 6:00 AM to 12:30 AM." },
+      { title: "Your first class is free", body: "We book your first class on us and show you the equipment, the classes and your coach." },
+      { title: "What to bring", body: "Clean trainers, a towel and water. Ask reception about lockers and showers at your branch." },
+    ],
+    cta: "Book your free class",
+    call: "Call the branch",
+  },
+} as const;
+
+export function FirstVisitPage() {
+  const { lang, pick, href, gym } = useSite();
+  const c = firstVisit[lang];
+  const phone = gym.phones[0] ?? gym.whatsapp;
+
+  return (
+    <>
+      <SectionIntro id="first-visit-heading" eyebrow={c.eyebrow} title={c.title} description={c.description} />
+      <div className="shell-width iron-info-content">
+        <ol className="first-visit-steps">
+          {c.steps.map((step, index) => (
+            <li className="panel first-visit-step" key={step.title}>
+              <span className="first-visit-num" aria-hidden="true">{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="first-visit-actions">
+          <a className="button button--primary" href={href("trial")}>{c.cta}</a>
+          <a className="button" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>
+            {c.call} <bdi dir="ltr">{phone}</bdi>
+          </a>
         </div>
       </div>
     </>
