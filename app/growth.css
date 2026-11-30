@@ -106,9 +106,7 @@
 [data-rx="below"] { opacity: 0; transform: translateY(36px); }
 [data-rx="above"] { opacity: 0; transform: translateY(-24px); }
 :where([data-rx="in"]) { opacity: 1; transform: none; transition-delay: var(--rx-d, 0ms); }
-.location-link[data-rx="in"]:nth-child(odd), article[data-rx="in"]:nth-child(odd) { transform: rotate(-.7deg); }
-.location-link[data-rx="in"]:nth-child(even), article[data-rx="in"]:nth-child(even) { transform: rotate(.6deg) translateY(4px); }
-.location-link[data-rx="in"]:hover, article[data-rx="in"]:hover { transform: translateY(-5px) rotate(0); }
+.location-link[data-rx="in"]:hover { transform: translateY(-5px); }
 @media (max-width: 520px) { .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero-stats li { min-width: 0; } }
 @media (prefers-reduced-motion: reduce) { [data-rx] { transition: none; opacity: 1 !important; transform: none !important; clip-path: none !important; } }
 
