@@ -6,6 +6,7 @@ import { ArrowRight, CalendarDays, ChevronRight, Clock3, MapPin, Star, Tag } fro
 import { days, type Day, type Lang, type ScheduleSlot, type Testimonial } from '@/lib/model';
 import { useResource, useSite } from './site-context';
 import { ResourceState } from './ui';
+import { Gallery } from './Gallery';
 
 function nextSessions(schedule: ScheduleSlot[]) {
   const dateParts = new Intl.DateTimeFormat('en-US', {
@@ -242,6 +243,8 @@ export function HomePage() {
         <section className="about-copy"><h2>{t('aboutTitle')}</h2><p>{pick(gym.about)}</p></section>
         <LocationCards />
       </div>
+
+      <Gallery />
     </>
   );
 }
