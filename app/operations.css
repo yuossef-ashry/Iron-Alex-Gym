@@ -338,3 +338,72 @@
 @keyframes ops-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 @media (min-width: 40rem) { .ops-form-card { padding: 40px 36px; } }
 @media (prefers-reduced-motion: reduce) { .ops-contact-links li, .ops-form-card .ops-submit, .ops-form-status { transition: none; animation: none; } .ops-contact-links li:hover { transform: none; } }
+
+
+/* Classes page: filter dropdowns and day chips */
+.ops-filters { align-items: start; }
+
+.ops-select { position: relative; display: grid; gap: 8px; min-inline-size: 0; }
+.ops-select-label { font-size: 1rem; font-weight: 600; color: var(--text); }
+
+.ops-select-trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  inline-size: 100%; min-block-size: 48px; padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--text) 22%, var(--bg));
+  border-radius: 14px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--surface-raised) 92%, #fff) 0%, var(--surface) 100%);
+  color: var(--text); font: inherit; font-weight: 650; text-align: start;
+  transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+.ops-select-trigger:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.ops-select.is-open .ops-select-trigger { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255, 154, 97, .14), 0 10px 26px rgba(0, 0, 0, .28); }
+.ops-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops-select-chevron { color: var(--muted); transition: transform 240ms var(--ease), color 240ms var(--ease); }
+.ops-select.is-open .ops-select-chevron { transform: rotate(180deg); color: var(--accent); }
+
+.ops-select-panel {
+  position: absolute; z-index: 30; inset-inline: 0; inset-block-start: calc(100% + 8px);
+  margin: 0; padding: 6px; list-style: none;
+  max-block-size: min(56vh, 340px); overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+  border-radius: 16px;
+  background: linear-gradient(170deg, #251e18 0%, #1b1512 100%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 154, 97, .06);
+  animation: ops-select-in 180ms var(--ease);
+}
+@keyframes ops-select-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.ops-select-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-block-size: 44px; padding: 8px 12px; border-radius: 11px;
+  color: var(--text); font-size: 1rem; cursor: pointer;
+}
+.ops-select-option.is-active { background: rgba(255, 154, 97, .1); }
+.ops-select-option.is-on { color: var(--accent); font-weight: 700; background: rgba(255, 154, 97, .14); }
+.ops-select-option.is-on.is-active { background: rgba(255, 154, 97, .2); }
+.ops-select-option svg { color: var(--accent); }
+
+.ops-daybar { display: grid; gap: 10px; margin: 4px 0 22px; }
+.ops-daybar-label { font-size: .9375rem; font-weight: 600; color: var(--muted); }
+
+.ops-daychips { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
+.ops-daychip {
+  min-block-size: 44px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: inherit; font-size: .9375rem; font-weight: 700;
+  transition: transform 250ms var(--ease), background 250ms, border-color 250ms, color 250ms;
+}
+.ops-daychip:hover { transform: translateY(-2px); border-color: var(--accent); }
+.ops-daychip.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+@media (min-width: 40rem) {
+  .ops-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ops-daychips { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ops-select-trigger, .ops-select-chevron { transition: none; }
+  .ops-select-panel { animation: none; }
+  .ops-daychip { transition: none; }
+  .ops-daychip:hover { transform: none; }
+}
