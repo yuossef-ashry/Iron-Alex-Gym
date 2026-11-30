@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Info, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Info, Mail, MapPin, MessageSquare } from "lucide-react";
 import { days as week, type Day, type ScheduleSlot, type SubmissionResult } from "@/lib/model";
 import { Dropdown } from "./Dropdown";
 import { useResource, useSite } from "@/components/site-context";
@@ -358,27 +358,31 @@ function RequestForm() {
     return <ResourceState error={branches.error || classes.error} retry={() => { branches.retry(); classes.retry(); }} />;
   }
 
+  function choose(next: FormName) {
+    if (next === purpose) return;
+    form.clear();
+    setPurpose(next);
+  }
+
   return (
     <form className="ops-form" noValidate onSubmit={form.submit} aria-labelledby="request-heading">
-      <Field id="request-purpose" label={t("ops.purpose")}>
-        <Dropdown
-          id="request-purpose"
-          name="purpose"
-          value={purpose}
-          onChange={next => { form.clear(); setPurpose(next === "contact" ? "contact" : "trial"); }}
-          options={[
-            { value: "trial", label: t("ops.purpose_trial") },
-            { value: "contact", label: t("ops.purpose_question") },
-          ]}
-        />
-      </Field>
+      <div className="ops-choice" role="group" aria-label={t("ops.purpose")}>
+        <button type="button" className="ops-choice-btn" aria-pressed={booking} onClick={() => choose("trial")}>
+          <CalendarDays size={18} aria-hidden /><span>{t("ops.purpose_trial")}</span>
+        </button>
+        <button type="button" className="ops-choice-btn" aria-pressed={!booking} onClick={() => choose("contact")}>
+          <MessageSquare size={18} aria-hidden /><span>{t("ops.purpose_question")}</span>
+        </button>
+      </div>
       <Field id="request-name" label={t("ops.name")} error={form.errors.name}><input {...form.input("name")} autoComplete="name" required maxLength={100} /></Field>
-      <GenderField />
-      <Field id="request-phone" label={booking ? t("ops.phone") : t("ops.phone_optional")} error={form.errors.phone}>
-        <input {...form.input("phone")} type="tel" autoComplete="tel" required={booking} maxLength={30} dir="ltr" />
-      </Field>
+      <div className="ops-row">
+        <Field id="request-phone" label={booking ? t("ops.phone") : t("ops.phone_optional")} error={form.errors.phone}>
+          <input {...form.input("phone")} type="tel" autoComplete="tel" required={booking} maxLength={30} dir="ltr" />
+        </Field>
+        <GenderField />
+      </div>
       {booking ? (
-        <>
+        <div className="ops-row">
           <Field id="request-branch" label={t("ops.branch")} error={form.errors.branch}>
             <Dropdown
               id="request-branch"
@@ -402,11 +406,11 @@ function RequestForm() {
               describedBy={form.errors.preferredClass ? "request-preferredClass-error" : undefined}
             />
           </Field>
-        </>
+        </div>
       ) : (
         <>
           <Field id="request-email" label={t("ops.email")} error={form.errors.email}><input {...form.input("email")} type="email" autoComplete="email" required maxLength={254} dir="ltr" /></Field>
-          <Field id="request-message" label={t("ops.message")} error={form.errors.message}><textarea {...form.input("message")} required maxLength={2000} rows={4} /></Field>
+          <Field id="request-message" label={t("ops.message")} error={form.errors.message}><textarea {...form.input("message")} required maxLength={2000} rows={3} /></Field>
         </>
       )}
       <SubmissionFooter kind={purpose} status={form.status} />
@@ -421,20 +425,24 @@ export function ContactPage() {
     <>
       <SectionIntro id="contact-heading" eyebrow={t("ops.contact_kicker")} title={t("ops.contact_title")} description={t("ops.contact_description")} />
       <div className="shell-width ops-content ops-contact-layout">
-        <div className="ops-contact-info">
-          <ul className="ops-contact-links">
-            {branches.data?.map(item => (
-              <li key={item.id} className="panel"><MapPin size={22} aria-hidden /><div><strong>{pick(item.name)}</strong><a href={`tel:${item.phone.replace(/[^+\d]/g, "")}`}><bdi dir="ltr">{item.phone}</bdi></a></div></li>
-            ))}
-            <li className="panel"><Mail size={22} aria-hidden /><div><strong>{t("ops.email")}</strong><a href={`mailto:${gym.email}`}><bdi dir="ltr">{gym.email}</bdi></a></div></li>
-          </ul>
-          {!branches.data && <ResourceState error={branches.error} retry={branches.retry} />}
-        </div>
         <section className="panel ops-form-card" id="trial" aria-labelledby="request-heading">
           <h3 id="request-heading" className="ops-subtitle">{t("ops.form_title")}</h3>
           <p>{t("ops.form_note")}</p>
           <RequestForm />
         </section>
+        <div className="panel ops-contact-strip">
+          {branches.data?.map(item => (
+            <div key={item.id} className="ops-strip-item">
+              <span className="ops-contact-icon"><MapPin size={18} aria-hidden /></span>
+              <span className="ops-contact-text"><span>{pick(item.name)}</span><a href={`tel:${item.phone.replace(/[^+\d]/g, "")}`}><bdi dir="ltr">{item.phone}</bdi></a></span>
+            </div>
+          ))}
+          <div className="ops-strip-item">
+            <span className="ops-contact-icon"><Mail size={18} aria-hidden /></span>
+            <span className="ops-contact-text"><span>{t("ops.email")}</span><a href={`mailto:${gym.email}`}><bdi dir="ltr">{gym.email}</bdi></a></span>
+          </div>
+          {!branches.data && <ResourceState error={branches.error} retry={branches.retry} />}
+        </div>
       </div>
     </>
   );
