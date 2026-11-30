@@ -9,12 +9,12 @@ import { SeedContext, SiteContext, useResource, useSite } from './site-context';
 import { StatusBox } from './ui';
 import { HomePage, HomeReviews } from './Home';
 import { ClassesPage, ContactPage } from './Operations';
-import { BranchesPage, FaqPage, TrainersPage } from './Information';
+import { BranchesPage, FaqPage, FirstVisitPage, TrainersPage } from './Information';
 import { CalculatorPage, JoinPage } from './Growth';
 
 const content = [
   ['plans', JoinPage], ['classes', ClassesPage], ['trainers', TrainersPage], ['calculator', CalculatorPage],
-  ['branches', BranchesPage], ['testimonials', HomeReviews], ['faq', FaqPage], ['contact', ContactPage],
+  ['branches', BranchesPage], ['first-visit', FirstVisitPage], ['testimonials', HomeReviews], ['faq', FaqPage], ['contact', ContactPage],
 ] as const;
 
 function Brand() {
