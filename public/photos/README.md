@@ -1,55 +1,16 @@
-'use client';
+# Photos
 
-import { useSite } from './site-context';
+Temporary placeholder images for the home gallery (`components/Gallery.tsx`).
+They are generated scenes (no real people, no logos) stored as SVG files that
+embed the picture, so they can be committed and replaced without any build step.
 
-const text = {
-  ar: {
-    kicker: 'جوه النادي',
-    title: 'لمحة من المساحة والأجهزة',
-    desc: 'صالة أوزان، منطقة بوكسينج، كارديو، وستوديو للحصص الجماعية.',
-    items: [
-      { src: '/photos/gym-01.svg', label: 'الأوزان الحرة' },
-      { src: '/photos/gym-02.svg', label: 'البوكسينج' },
-      { src: '/photos/gym-03.svg', label: 'الكارديو' },
-      { src: '/photos/gym-04.svg', label: 'التدريب الوظيفي' },
-      { src: '/photos/gym-05.svg', label: 'ستوديو الحصص' },
-      { src: '/photos/gym-06.svg', label: 'الاستقبال' },
-    ],
-  },
-  en: {
-    kicker: 'Inside the club',
-    title: 'A look at the space and the equipment',
-    desc: 'Free weights, a boxing area, cardio machines, and a studio for group classes.',
-    items: [
-      { src: '/photos/gym-01.svg', label: 'Free weights' },
-      { src: '/photos/gym-02.svg', label: 'Boxing' },
-      { src: '/photos/gym-03.svg', label: 'Cardio' },
-      { src: '/photos/gym-04.svg', label: 'Functional training' },
-      { src: '/photos/gym-05.svg', label: 'Class studio' },
-      { src: '/photos/gym-06.svg', label: 'Reception' },
-    ],
-  },
-} as const;
+To swap them for real photos:
 
-export function Gallery() {
-  const { lang } = useSite();
-  const c = text[lang];
+1. Replace the files in this folder, keeping the same names (`gym-01.svg` …
+   `gym-06.svg`). A plain `.webp`/`.jpg` works too — just point the `items`
+   list in `components/Gallery.tsx` at the new file name.
+2. The layout expects a 3:2 picture (900×600). Captions are in the same
+   `items` list, one line per photo, in Arabic and English.
 
-  return (
-    <section className="home-gallery shell-width" aria-labelledby="gallery-heading">
-      <div className="gallery-head">
-        <p className="eyebrow">{c.kicker}</p>
-        <h2 id="gallery-heading">{c.title}</h2>
-        <p className="gallery-desc">{c.desc}</p>
-      </div>
-      <div className="gallery-grid">
-        {c.items.map(item => (
-          <figure className="gallery-item" key={item.src}>
-            <img src={item.src} alt={item.label} loading="lazy" decoding="async" width={1200} height={800} />
-            <figcaption>{item.label}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
+Recommended: real photos of the branch floors, the equipment, and the class
+studio, shot with the same warm lighting as the rest of the site.
