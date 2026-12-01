@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, CalendarDays, ChevronRight, Clock3, MapPin, Star, Tag } from 'lucide-react';
+import { CalendarDays, ChevronRight, Clock3, MapPin, Star, Tag } from 'lucide-react';
 import { days, type Day, type Lang, type ScheduleSlot, type Testimonial } from '@/lib/model';
 import { useResource, useSite } from './site-context';
 import { ResourceState } from './ui';
@@ -209,6 +209,24 @@ function useHeroParallax(ref: React.RefObject<HTMLElement | null>) {
   }, [ref]);
 }
 
+function HeroNext() {
+  const { href, lang, t, pick } = useSite();
+  const schedule = useResource('schedule');
+  const classes = useResource('classes');
+  const branches = useResource('branches');
+  if (!schedule.data || !classes.data || !branches.data) return null;
+  const slot = nextSessions(schedule.data)[0];
+  const gymClass = slot && classes.data.find(entry => entry.id === slot.classId);
+  const branch = slot && branches.data.find(entry => entry.id === slot.branchId);
+  if (!slot || !gymClass || !branch) return null;
+  return (
+    <a className="hero-next" href={href('classes')}>
+      <Clock3 size={26} aria-hidden />
+      <span><strong>{t('nextClasses')}: {pick(gymClass.name)}</strong><small>{t(`day.${slot.day}`)} · <bdi>{clock(slot.start, lang)}</bdi> · {pick(branch.name)}</small></span>
+    </a>
+  );
+}
+
 export function HomePage() {
   const { gym, href, t, pick } = useSite();
   const photo = useRef<HTMLElement>(null);
@@ -217,23 +235,24 @@ export function HomePage() {
   return (
     <>
       <section className="home-hero shell-width">
+        <figure className="hero-photo" ref={photo}>
+          <Image src="/iron-gym-floor.webp" alt={t('heroImageAlt')} fill sizes="100vw" preload unoptimized />
+          <span className="hero-glow" aria-hidden />
+        </figure>
         <div className="hero-copy flex flex-col items-start">
           <p className="eyebrow hero-location"><MapPin size={18} aria-hidden />{t('city')}</p>
           <h1 id="home-heading" className="hero-reveal">{`${t('heroTitle')} `.split(' ').filter(Boolean).map((word, index) => <i key={index} style={{ animationDelay: `${120 + index * 90}ms` }}>{word}&nbsp;</i>)}<span>{t('heroTitleEnd')}</span></h1>
           <p className="hero-description">{pick(gym.tagline)}</p>
           <div className="hero-actions flex flex-wrap gap-3">
-            <a href={href('trial')} className="button button--primary">{t('trialCta')}<ArrowRight className="mirror" size={19} aria-hidden /></a>
+            <a href={href('trial')} className="button button--primary"><CalendarDays size={19} aria-hidden />{t('trialCta')}</a>
             <a href={href('plans')} className="button">{t('plansCta')}</a>
           </div>
-          <HeroStats />
           <p className="hero-founded">{t('since')} <bdi>{gym.founded}</bdi></p>
         </div>
-        <figure className="hero-photo" ref={photo}>
-          <Image src="/iron-gym-floor.webp" alt={t('heroImageAlt')} fill sizes="(min-width: 1024px) 52vw, 96vw" preload unoptimized />
-          <span className="hero-glow" aria-hidden />
-        </figure>
+        <HeroNext />
         <a className="hero-cue" href={href('plans')} aria-label={t('plansCta')}><span /></a>
       </section>
+      <div className="hero-stats-wrap shell-width"><HeroStats /></div>
 
       <div className="home-now shell-width">
         <NextClasses /><Offers />
