@@ -172,6 +172,49 @@ function Count({ to }: { to: number }) {
   return <bdi>{new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-EG').format(value)}</bdi>;
 }
 
+function DotGrid() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const cv = ref.current; const host = cv?.closest('.home-hero') as HTMLElement | null; const box = cv?.parentElement;
+    if (!cv || !host || !box) return;
+    const ctx = cv.getContext('2d'); if (!ctx) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gap = 26; const reach = 130; let w = 0; let h = 0; let dpr = 1; let raf = 0;
+    const p = { x: -9999, y: -9999, t: 0 };
+    const draw = () => {
+      raf = 0; ctx.clearRect(0, 0, w, h);
+      let busy = false;
+      p.t += (p.x > -999 ? 0.18 : -0.12);
+      p.t = Math.max(0, Math.min(1, p.t));
+      for (let y = gap / 2; y < h; y += gap) for (let x = gap / 2; x < w; x += gap) {
+        const d = Math.hypot(x - p.x, y - p.y);
+        const k = Math.max(0, 1 - d / reach) * (p.x > -999 ? 1 : p.t);
+        if (k > 0) {
+          ctx.fillStyle = `rgba(255,154,97,${0.35 + 0.65 * k})`;
+          ctx.beginPath(); ctx.arc(x, y, 1.6 + 2.2 * k, 0, 6.2832); ctx.fill(); busy = true;
+        } else {
+          ctx.fillStyle = 'rgba(255,238,214,.2)';
+          ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 6.2832); ctx.fill();
+        }
+      }
+      if (busy || p.t > 0) raf = requestAnimationFrame(draw);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    const size = () => {
+      const r = box.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
+    };
+    const move = (e: PointerEvent) => { const r = box.getBoundingClientRect(); p.x = e.clientX - r.left; p.y = e.clientY - r.top; if (!still) kick(); };
+    const leave = () => { p.x = -9999; p.y = -9999; if (!still) kick(); };
+    size();
+    const ro = new ResizeObserver(size); ro.observe(box);
+    host.addEventListener('pointermove', move); host.addEventListener('pointerdown', move);
+    host.addEventListener('pointerleave', leave); host.addEventListener('pointerup', leave); host.addEventListener('pointercancel', leave);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); host.removeEventListener('pointermove', move); host.removeEventListener('pointerdown', move); host.removeEventListener('pointerleave', leave); host.removeEventListener('pointerup', leave); host.removeEventListener('pointercancel', leave); };
+  }, []);
+  return <canvas ref={ref} className="hero-dots" aria-hidden />;
+}
+
 function HeroStats() {
   const { gym, lang } = useSite();
   const branches = useResource('branches');
@@ -238,6 +281,7 @@ export function HomePage() {
         <figure className="hero-photo" ref={photo}>
           <Image src="/iron-gym-floor.webp" alt={t('heroImageAlt')} fill sizes="100vw" preload unoptimized />
           <span className="hero-glow" aria-hidden />
+          <DotGrid />
         </figure>
         <div className="hero-copy flex flex-col items-start">
           <p className="eyebrow hero-location"><MapPin size={18} aria-hidden />{t('city')}</p>
