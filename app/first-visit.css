@@ -44,3 +44,7 @@
 .first-visit-actions .button { border-radius: 999px; padding-inline: 24px; font-weight: 800; border-color: rgba(255,255,255,.3); background: rgba(24,24,24,.55); color: #fff; }
 .first-visit-actions .button--primary { background: #181818; color: #ffb280; border-color: #181818; }
 @media (max-width: 760px) { .first-visit-step::after { display: none; } }
+
+/* Hero dot grid: cream dots, orange near the cursor / touch */
+.hero-dots { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; z-index: 1; mix-blend-mode: screen; }
+.home-hero .hero-copy { position: relative; z-index: 2; }
